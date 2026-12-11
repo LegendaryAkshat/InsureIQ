@@ -2,7 +2,11 @@
 
 Explainable Health Insurance Cost Prediction
 
-**Phase 4 delivers the local FastAPI backend.** See the [API setup and verification guide](docs/api_reference.md) for PostgreSQL, SQLite and the 11 endpoints. The web demo is planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
+**Phase 5 delivers six responsive Next.js pages backed by FastAPI.** Explore US medical charges with hypothetical profiles. The estimates cannot provide insurance quotes, medical advice or eligibility decisions.
+
+[Start the dashboard](docs/phase-5.md) · [Mobile prediction example](docs/screenshots/prediction-mobile.png) · [API reference](docs/api_reference.md)
+
+![InsureIQ overview with held-out metrics, training charges and SHAP contributions](docs/screenshots/overview.png)
 
 The [model card](docs/model_card.md) reports $2,629.69 test MAE and 181 of 201 observations inside the nominal 90% prediction intervals. Review [subgroup limitations](docs/subgroups.md) before interpreting these results.
 
