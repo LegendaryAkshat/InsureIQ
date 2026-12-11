@@ -41,3 +41,8 @@ def test_reject_inconsistent_results(mutation):
         report["cases"][0]["category"] = "local refusal"
     with pytest.raises(ValueError):
         render(report)
+
+
+def test_published_run_matches_validated_summary():
+    report = json.loads((ROOT / "live-results.json").read_bytes())
+    assert render(report) == (ROOT / "live-results.md").read_text(encoding="utf8")
