@@ -21,6 +21,11 @@ test("monitoring and refreshed activity", async ({ page }) => {
   await expect(page.getByText("Request history")).toBeVisible();
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
   await expect(page.getByText("Input drift")).toBeVisible();
+  await expect(page.getByText("Current API worker")).toBeVisible();
+  await page.getByLabel("Distribution feature").selectOption("smoker");
+  await expect(page.getByText("0.0571", { exact: true })).toBeVisible();
+  await page.getByText("How to read the scores").click();
+  await expect(page.getByText(/Population stability index/)).toBeVisible();
 });
 test("keyboard navigation and persistent theme", async ({ page }) => {
   await page.goto("/");

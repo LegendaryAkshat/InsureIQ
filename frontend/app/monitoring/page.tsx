@@ -9,6 +9,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Title, DownloadReport, Stats, Notice } from "@/components/common";
 import { useRead, percent } from "@/lib/api";
+import { Worker, Simulation, type Telemetry } from "@/components/telemetry";
+import experiment from "../../../docs/drift.json";
 type Entry = {
   day: string;
   route: string;
@@ -24,13 +26,15 @@ type Drift = {
 export default function Monitoring() {
   const activity = useRead<Entry[]>("/api/v1/activity");
   const drift = useRead<Drift>("/api/v1/drift");
+  const telemetry = useRead<Telemetry>("/api/v1/telemetry");
   const data = activity.data;
   const info = drift.data;
   const refresh = () => {
     activity.refresh();
     drift.refresh();
+    telemetry.refresh();
   };
-  const error = activity.error || drift.error;
+  const error = activity.error || drift.error || telemetry.error;
   const count = data?.reduce((s, r) => s + r.requests, 0) ?? 0;
   const errors =
     data?.reduce((s, r) => s + (r.status >= 400 ? r.requests : 0), 0) ?? 0;
@@ -46,17 +50,22 @@ export default function Monitoring() {
             <RefreshCw size={15} />
             Refresh
           </Button>
-          {data && info && (
+          {data && info && telemetry.data && (
             <DownloadReport
               name="activity"
-              data={{ activity: data, drift: info }}
+              data={{
+                activity: data,
+                drift: info,
+                worker: telemetry.data,
+                synthetic: experiment,
+              }}
             />
           )}
         </div>
       </Title>
       {error ? (
         <Notice error={error} retry={refresh} />
-      ) : !data || !info ? (
+      ) : !data || !info || !telemetry.data ? (
         <div className="card motion-safe:animate-pulse min-h-44" role="status">
           Loading activity…
         </div>
@@ -90,17 +99,19 @@ export default function Monitoring() {
               ],
             ]}
           />
+          <Worker value={telemetry.data} />
           <section className="card">
             <h2>Input drift</h2>
             {info.window ? (
               <>
                 <p>{info.window}</p>
-                {Object.entries(info.statistics).map(([name, v]) => (
-                  <div className="row" key={name}>
-                    {name}
-                    <strong>{v}</strong>
-                  </div>
-                ))}
+                {!info.window.startsWith("Synthetic") &&
+                  Object.entries(info.statistics).map(([name, v]) => (
+                    <div className="row" key={name}>
+                      {name}
+                      <strong>{v.toFixed(4)}</strong>
+                    </div>
+                  ))}
               </>
             ) : (
               <p className="mt-2">
@@ -109,6 +120,7 @@ export default function Monitoring() {
               </p>
             )}
           </section>
+          <Simulation />
           <section className="card mt-5">
             <h2>Request history</h2>
             <p className="sub">
