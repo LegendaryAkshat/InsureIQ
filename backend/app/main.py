@@ -236,6 +236,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "markdown": Path("docs/model_card.md").read_text(encoding="utf-8"),
         }
 
+    @app.get("/api/v1/activity")
+    def activity(model: Annotated[Predictor, Depends(service)]) -> list[dict[str, Any]]:
+        store: Store = app.state.store
+        return store.activity()
+
     @app.get("/api/v1/drift")
     def drift(model: Annotated[Predictor, Depends(service)]) -> dict[str, Any]:
         store: Store = app.state.store

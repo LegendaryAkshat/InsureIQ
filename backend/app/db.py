@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import JSON, BigInteger, String, create_engine, select, text
@@ -88,6 +88,35 @@ class Store:
                     },
                 )
             )
+
+    def activity(self) -> list[dict[str, Any]]:
+        today = datetime.now(UTC).date()
+        query = (
+            select(Metric)
+            .where(
+                Metric.day.between(today - timedelta(days=6), today),
+                Metric.route.in_(
+                    [
+                        "/api/v1/predict",
+                        "/api/v1/predict/batch",
+                        "/api/v1/compare",
+                        "/api/v1/explain",
+                    ]
+                ),
+            )
+            .order_by(Metric.day, Metric.route, Metric.status)
+        )
+        with Session(self.engine) as session:
+            return [
+                {
+                    "day": row.day.isoformat(),
+                    "route": row.route,
+                    "status": row.status,
+                    "requests": row.requests,
+                    "total_ms": row.total_ms,
+                }
+                for row in session.scalars(query)
+            ]
 
     def latest(self, version: str) -> dict[str, Any]:
         with Session(self.engine) as session:

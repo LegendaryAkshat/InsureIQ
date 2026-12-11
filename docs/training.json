@@ -1,0 +1,430 @@
+{
+  "rows": 935,
+  "train_sha256": "08df504c595a2cf8e6bab5cdc01a55c8923cdd7c7ee050f332951d825c23d339",
+  "age": [
+    {
+      "label": "18",
+      "count": 46,
+      "mean": 6384.26,
+      "median": 1719.89
+    },
+    {
+      "label": "19",
+      "count": 49,
+      "mean": 8751.55,
+      "median": 2128.43
+    },
+    {
+      "label": "20",
+      "count": 21,
+      "mean": 11720.11,
+      "median": 2459.72
+    },
+    {
+      "label": "21",
+      "count": 21,
+      "mean": 4451.04,
+      "median": 2585.27
+    },
+    {
+      "label": "22",
+      "count": 20,
+      "mean": 13048.37,
+      "median": 2736.93
+    },
+    {
+      "label": "23",
+      "count": 21,
+      "mean": 11612.11,
+      "median": 3597.6
+    },
+    {
+      "label": "24",
+      "count": 24,
+      "mean": 11194.97,
+      "median": 2853.06
+    },
+    {
+      "label": "25",
+      "count": 20,
+      "mean": 10561.65,
+      "median": 3274.11
+    },
+    {
+      "label": "26",
+      "count": 19,
+      "mean": 6794.71,
+      "median": 3410.32
+    },
+    {
+      "label": "27",
+      "count": 21,
+      "mean": 11703.73,
+      "median": 4260.74
+    },
+    {
+      "label": "28",
+      "count": 19,
+      "mean": 7273.21,
+      "median": 3847.67
+    },
+    {
+      "label": "29",
+      "count": 17,
+      "mean": 9482.99,
+      "median": 4906.41
+    },
+    {
+      "label": "30",
+      "count": 21,
+      "mean": 12722.08,
+      "median": 4753.64
+    },
+    {
+      "label": "31",
+      "count": 18,
+      "mean": 10361.6,
+      "median": 4940.7
+    },
+    {
+      "label": "32",
+      "count": 18,
+      "mean": 8695.88,
+      "median": 4503.48
+    },
+    {
+      "label": "33",
+      "count": 16,
+      "mean": 15467.39,
+      "median": 6456.37
+    },
+    {
+      "label": "34",
+      "count": 15,
+      "mean": 12328.13,
+      "median": 5385.34
+    },
+    {
+      "label": "35",
+      "count": 18,
+      "mean": 9990.23,
+      "median": 5245.64
+    },
+    {
+      "label": "36",
+      "count": 16,
+      "mean": 11271.69,
+      "median": 5424.95
+    },
+    {
+      "label": "37",
+      "count": 21,
+      "mean": 18701.43,
+      "median": 7281.51
+    },
+    {
+      "label": "38",
+      "count": 15,
+      "mean": 6304.86,
+      "median": 6373.56
+    },
+    {
+      "label": "39",
+      "count": 19,
+      "mean": 12702.63,
+      "median": 7986.48
+    },
+    {
+      "label": "40",
+      "count": 16,
+      "mean": 13580.55,
+      "median": 7568.43
+    },
+    {
+      "label": "41",
+      "count": 17,
+      "mean": 11278.53,
+      "median": 7256.72
+    },
+    {
+      "label": "42",
+      "count": 19,
+      "mean": 11069.58,
+      "median": 7050.64
+    },
+    {
+      "label": "43",
+      "count": 18,
+      "mean": 21635.14,
+      "median": 18975.36
+    },
+    {
+      "label": "44",
+      "count": 18,
+      "mean": 16336.1,
+      "median": 7881.74
+    },
+    {
+      "label": "45",
+      "count": 20,
+      "mean": 17696.98,
+      "median": 8566.45
+    },
+    {
+      "label": "46",
+      "count": 20,
+      "mean": 15211.57,
+      "median": 8824.54
+    },
+    {
+      "label": "47",
+      "count": 20,
+      "mean": 17991.57,
+      "median": 9867.67
+    },
+    {
+      "label": "48",
+      "count": 20,
+      "mean": 14843.41,
+      "median": 10092.19
+    },
+    {
+      "label": "49",
+      "count": 20,
+      "mean": 10862.54,
+      "median": 9435.85
+    },
+    {
+      "label": "50",
+      "count": 21,
+      "mean": 15544.09,
+      "median": 10107.22
+    },
+    {
+      "label": "51",
+      "count": 22,
+      "mean": 15990.04,
+      "median": 9878.84
+    },
+    {
+      "label": "52",
+      "count": 22,
+      "mean": 18746.39,
+      "median": 10992.5
+    },
+    {
+      "label": "53",
+      "count": 17,
+      "mean": 18717.67,
+      "median": 10942.13
+    },
+    {
+      "label": "54",
+      "count": 19,
+      "mean": 19154.8,
+      "median": 12094.48
+    },
+    {
+      "label": "55",
+      "count": 18,
+      "mean": 16195.0,
+      "median": 11881.66
+    },
+    {
+      "label": "56",
+      "count": 19,
+      "mean": 14169.91,
+      "median": 11658.38
+    },
+    {
+      "label": "57",
+      "count": 17,
+      "mean": 17273.44,
+      "median": 11840.78
+    },
+    {
+      "label": "58",
+      "count": 17,
+      "mean": 12582.65,
+      "median": 11842.44
+    },
+    {
+      "label": "59",
+      "count": 15,
+      "mean": 17146.48,
+      "median": 12925.89
+    },
+    {
+      "label": "60",
+      "count": 18,
+      "mean": 22514.04,
+      "median": 13214.49
+    },
+    {
+      "label": "61",
+      "count": 16,
+      "mean": 22939.61,
+      "median": 13522.7
+    },
+    {
+      "label": "62",
+      "count": 18,
+      "mean": 18066.29,
+      "median": 13512.93
+    },
+    {
+      "label": "63",
+      "count": 17,
+      "mean": 20980.57,
+      "median": 14256.19
+    },
+    {
+      "label": "64",
+      "count": 16,
+      "mean": 22738.97,
+      "median": 15528.76
+    }
+  ],
+  "bmi": [
+    {
+      "label": "16.0",
+      "count": 26,
+      "mean": 8551.26,
+      "median": 6786.89
+    },
+    {
+      "label": "20.0",
+      "count": 107,
+      "mean": 9499.07,
+      "median": 7986.48
+    },
+    {
+      "label": "24.0",
+      "count": 186,
+      "mean": 10813.91,
+      "median": 8694.34
+    },
+    {
+      "label": "28.0",
+      "count": 237,
+      "mean": 13050.28,
+      "median": 9377.9
+    },
+    {
+      "label": "32.0",
+      "count": 196,
+      "mean": 15558.7,
+      "median": 10079.13
+    },
+    {
+      "label": "36.0",
+      "count": 117,
+      "mean": 17803.05,
+      "median": 11365.95
+    },
+    {
+      "label": "40.0",
+      "count": 45,
+      "mean": 16523.37,
+      "median": 9875.68
+    },
+    {
+      "label": "44.0",
+      "count": 16,
+      "mean": 19734.14,
+      "median": 9545.63
+    }
+  ],
+  "region": [
+    {
+      "label": "northeast",
+      "count": 220,
+      "mean": 13908.88,
+      "median": 10302.43
+    },
+    {
+      "label": "northwest",
+      "count": 230,
+      "mean": 12117.44,
+      "median": 8780.22
+    },
+    {
+      "label": "southeast",
+      "count": 260,
+      "mean": 15163.92,
+      "median": 9518.6
+    },
+    {
+      "label": "southwest",
+      "count": 225,
+      "mean": 12507.24,
+      "median": 8825.09
+    }
+  ],
+  "sex": [
+    {
+      "label": "female",
+      "count": 467,
+      "mean": 12545.59,
+      "median": 9541.7
+    },
+    {
+      "label": "male",
+      "count": 468,
+      "mean": 14412.23,
+      "median": 9525.34
+    }
+  ],
+  "smoker": [
+    {
+      "label": "no",
+      "count": 744,
+      "mean": 8422.77,
+      "median": 7351.95
+    },
+    {
+      "label": "yes",
+      "count": 191,
+      "mean": 33178.9,
+      "median": 36021.01
+    }
+  ],
+  "children": [
+    {
+      "label": "0",
+      "count": 406,
+      "mean": 12297.12,
+      "median": 9583.81
+    },
+    {
+      "label": "1",
+      "count": 238,
+      "mean": 12677.66,
+      "median": 8554.13
+    },
+    {
+      "label": "2",
+      "count": 154,
+      "mean": 16123.36,
+      "median": 9421.97
+    },
+    {
+      "label": "3",
+      "count": 105,
+      "mean": 16237.13,
+      "median": 11488.32
+    },
+    {
+      "label": "4",
+      "count": 19,
+      "mean": 14513.41,
+      "median": 11033.66
+    },
+    {
+      "label": "5",
+      "count": 13,
+      "mean": 10011.2,
+      "median": 9222.4
+    }
+  ]
+}

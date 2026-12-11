@@ -7,7 +7,7 @@ from backend.app.main import create_app
 def test_routes(client, profile):
     assert client.get("/health").json()["status"] == "ok"
     assert client.get("/ready").json()["version"] == "fixture"
-    assert len(client.get("/openapi.json").json()["paths"]) == 11
+    assert len(client.get("/openapi.json").json()["paths"]) == 12
     base = "/api/v1/"
     p = client.post(base + "predict", json=profile).json()
     assert (
@@ -39,6 +39,12 @@ def test_routes(client, profile):
     assert client.get(base + "metrics").json()["scores"]["primary"]["all"]["n"] == 15
     assert "InsureIQ" in client.get(base + "model-card").json()["markdown"]
     assert client.get(base + "drift").json()["window"] is None
+    activity = client.get(base + "activity").json()
+    assert sum(row["requests"] for row in activity) == 4
+    assert all(
+        set(row) == {"day", "route", "status", "requests", "total_ms"}
+        for row in activity
+    )
 
 
 @pytest.mark.parametrize(

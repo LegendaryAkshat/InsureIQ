@@ -41,6 +41,7 @@ Invoke-RestMethod "$api/predict" -Method Post -ContentType application/json -Bod
 |GET /api/v1/metrics|Offline held-out metrics for both Phase 3 configurations|
 |GET /api/v1/model-card|Version and Markdown model card|
 |GET /api/v1/drift|Latest aggregate report for this version. A null window and empty statistics mean no report exists.|
+|GET /api/v1/activity|Recorded inference request counts and total handler milliseconds by UTC day, route and status across the current day and six prior days. Excludes unmatched requests, including middleware rejections.|
 |GET /metrics|Prometheus counters and latency histograms. Requires Authorization header with Bearer token matching INSUREIQ_METRICS_TOKEN. Disabled by default.|
 
 POST JSON must have a fixed Content-Length up to 131072 bytes. Unknown fields, nonfinite values and coerced numeric strings are rejected. Application errors return code, message and request_id. Responses include X-Request-ID and Cache-Control no-store. Expect 401 for protected metrics, 411 for streaming bodies, 413 for oversized payloads, 422 for invalid profiles or batches, 429 with Retry-After for throttling and 503 for unavailable inference. CORS preflights are handled separately.
