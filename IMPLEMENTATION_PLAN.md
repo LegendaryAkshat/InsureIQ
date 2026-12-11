@@ -7,8 +7,8 @@
 - [x] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests. See [API verification](docs/api_reference.md).
 - [x] 5. Exercise six Next.js pages, responsive themes, keyboard navigation, downloads and failures against the API. See [dashboard verification](docs/phase-5.md).
 - [x] 6. Verify MLflow lineage, integrity and promotion gates, aggregate telemetry and synthetic drift detection. See [lifecycle verification](docs/phase-6.md).
-- [x] 7a. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). See [release evidence](docs/phase-7.md).
-- [ ] 7b. Approve cloud budget, project and quotas, then deploy and verify the authenticated service.
+- [x] 7. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). GitHub Pages is the zero-cost public deployment. See [release evidence](docs/phase-7.md).
+- Optional cloud deployment. Cloud Run, Vercel and managed PostgreSQL were deferred under the zero-cost hosting decision.
 - [x] 8. Publish [reproducible results](docs/results.md), [data](data/README.md) and [model](docs/model_card.md) cards, the [screenshot gallery](docs/screenshots/README.md) and [setup guide](README.md).
 - [x] Implement the [ADK assistant](assistant/README.md) with synthetic examples and 44 offline evaluation cases.
 - [x] Complete the [live Gemini evaluation](assistant/live-results.md). Verified 13 of 29 live requests and 15 of 15 local refusals.

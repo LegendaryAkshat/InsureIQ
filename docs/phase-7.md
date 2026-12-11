@@ -29,9 +29,13 @@ Open http://127.0.0.1:3107 while running. The API binds to loopback port 8107. P
 
 Run `uv run --locked python -m deployment.demo` with the reviewed local bundle. Inspect the diff of frontend/lib/examples.json. From frontend run `npm ci`, set NEXT_PUBLIC_DEMO to 1 for this build, then run `npm run build`, `node prepare-pages.mjs` and `node check-demo.mjs`. Publish only the reviewed out directory including .nojekyll to the demo repository root. Remove superseded output there. Keep its main branch configured for Pages. Set DEMO_URL to the full published URL including the trailing slash and rerun the check. Clear both variables before local live development.
 
-## Private cloud release gate
+## Zero-cost portfolio release
 
-Cloud resources have not been provisioned. A push runs tests only. Before manual dispatch, the project owner must approve the region, budget, retention and quotas. Configure billing alerts at 50%, 80% and 100% of the agreed budget. Alerts do not cap charges. Check database, registry, storage, logging and egress costs separately. Enforce an aggregate request quota at the authenticated gateway before accepting external traffic. The worker limit of 60 requests per minute is local to each process.
+The [GitHub Pages site](https://legendaryakshat.github.io/InsureIQ-Demo/) is the public deployment for the portfolio. GitHub Pages is available with GitHub Free for the public demo repository. The containerized API and PostgreSQL support live inference locally. See [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+
+## Optional private cloud release
+
+Cloud Run, Vercel and managed PostgreSQL were deferred under the zero-cost hosting decision. The release workflow remains available for a future approved billing-enabled project. Before manual dispatch, the project owner must approve the region, budget, retention and quotas. Configure billing alerts at 50%, 80% and 100% of the agreed budget. Alerts do not cap charges. Check database, registry, storage, logging and egress costs separately. Enforce an aggregate request quota at the authenticated gateway before accepting external traffic. The worker limit of 60 requests per minute is local to each process.
 
 1. Use an approved project with Cloud Run, Artifact Registry, IAM Credentials, Secret Manager and Cloud Storage enabled. Create the regional Docker repository insureiq. Store only the reviewed v1 serving files under gs://MODEL_BUCKET/MODEL_SHA256/ using the metadata digest as the folder name. Restrict writes and grant the runtime identity object read access.
 2. Use an approved managed PostgreSQL endpoint reachable from Cloud Run with TLS verification. Save its postgresql+psycopg URL as a numbered version of the insureiq-db secret. Grant the runtime identity access to that secret. Review migrations and back up the database first.

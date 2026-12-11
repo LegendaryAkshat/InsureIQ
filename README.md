@@ -128,7 +128,7 @@ Run `npm test --prefix frontend` with Chrome installed and the local model pin s
 
 ## Deployment
 
-Follow the [Compose and Pages instructions](docs/phase-7.md). The static demo is public. The private Cloud Run workflow is staged pending project, quota and budget approval.
+GitHub Pages hosts the public portfolio demo at no hosting cost. The demo runs in the browser using synthetic examples with precomputed estimates. Run the containerized FastAPI and PostgreSQL stack locally for live predictions. See the [deployment guide](docs/phase-7.md).
 
 ## Security and Privacy
 
@@ -144,7 +144,7 @@ Small groups make error estimates unstable. The US sample cannot support predict
 
 ## Roadmap
 
-The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, cloud approval and assistant reliability. Future model selection needs a fresh independent evaluation set.
+The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, optional cloud deployment and assistant reliability. Future model selection needs a fresh independent evaluation set.
 
 ## License
 
