@@ -3,9 +3,13 @@ import { resolve, sep } from "node:path";
 import { existsSync } from "node:fs";
 const local = !process.env.DEMO_URL;
 const root = process.env.DEMO_URL || "http://localhost/InsureIQ-Demo/";
+const gallery = process.argv.includes("--screenshots");
+const width = gallery ? 1440 : 390;
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({
+    viewport: { width, height: gallery ? 1000 : 844 },
+  });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
@@ -47,7 +51,7 @@ try {
     await expect(page.locator("h1")).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(390);
+    ).toBeLessThanOrEqual(width);
     if (name === "predict/") {
       await page
         .getByText("Show estimate", { exact: true })
@@ -55,9 +59,23 @@ try {
       await expect(page.getByText("$6,094.46")).toBeVisible();
     }
     if (name === "compare/") {
-      await page.locator("select").last().selectOption("0");
+      if (!gallery) await page.locator("select").last().selectOption("0");
       await page.getByRole("button", { name: "Compare scenarios" }).click();
-      await expect(page.getByText(/B . A . \$0.00/)).toBeVisible();
+      await expect(
+        page.getByText(gallery ? /B . A / : /B . A . \$0.00/),
+      ).toBeVisible();
+    }
+    if (gallery) {
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForLoadState("networkidle");
+      await page.screenshot({
+        path:
+          "../docs/screenshots/demo-" +
+          (name.replace("/", "") || "overview") +
+          ".png",
+        fullPage: true,
+        animations: "disabled",
+      });
     }
   }
   expect([...new Set(errors)]).toEqual([]);
