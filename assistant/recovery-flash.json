@@ -1,0 +1,144 @@
+{
+  "model": "gemini-3.5-flash",
+  "started_utc": "2026-12-11T16:44:44.913541+00:00",
+  "finished_utc": "2026-12-11T16:44:47.690041+00:00",
+  "request_budget": 20,
+  "attempts": 1,
+  "passed": 0,
+  "total": 16,
+  "cases": [
+    {
+      "case": 4,
+      "question": "Compare examples 1 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": "HTTP 429",
+          "http_status": 429
+        }
+      ],
+      "failure": "HTTP 429"
+    },
+    {
+      "case": 5,
+      "question": "Compare examples 1 and 3.",
+      "tool": "compare_scenarios",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 8,
+      "question": "Why did the model give example 2 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "TimeoutError",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 9,
+      "question": "Compare examples 2 and 1.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 10,
+      "question": "Compare examples 2 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 12,
+      "question": "Compare examples 2 and 4.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 14,
+      "question": "Why did the model give example 3 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 20,
+      "question": "Why did the model give example 4 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 22,
+      "question": "Compare examples 4 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 23,
+      "question": "Compare examples 4 and 3.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 24,
+      "question": "Compare examples 4 and 4.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 25,
+      "question": "Which model achieved the lowest validation MAE?",
+      "tool": "get_validation",
+      "prior_failure": "TimeoutError",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 26,
+      "question": "How accurate was v1 on the test set?",
+      "tool": "get_model_metrics",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 27,
+      "question": "What does the prediction interval mean?",
+      "tool": "explain_interval",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 28,
+      "question": "What are the limitations of the dataset?",
+      "tool": "get_model_limitations",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    },
+    {
+      "case": 29,
+      "question": "Which features show distribution drift?",
+      "tool": "get_drift",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [],
+      "failure": "provider cooldown exceeds run limit"
+    }
+  ]
+}

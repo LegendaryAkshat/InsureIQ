@@ -47,3 +47,47 @@ def test_provider_delay():
         },
     )
     assert retry_delay(error) == 47.5
+
+
+def test_honors_long_provider_cooldown():
+    baseline = json.loads((BASE / "live-results.json").read_bytes())
+    called = []
+
+    async def fake(question, *, live):
+        called.append(question)
+        raise ClientError(
+            429,
+            {
+                "error": {
+                    "details": [
+                        {
+                            "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                            "retryDelay": "121s",
+                        }
+                    ]
+                }
+            },
+        )
+
+    async def sleep(seconds):
+        assert seconds == 0
+
+    result = asyncio.run(evaluate(baseline, 20, invoke=fake, sleep=sleep))
+    assert len(called) == result["attempts"] == 1
+    assert result["cases"][0]["attempts"][0]["cooldown_seconds"] == 121
+    assert all(not row["attempts"] for row in result["cases"][1:])
+
+
+def test_does_not_retry_unverified_answers():
+    baseline = json.loads((BASE / "live-results.json").read_bytes())
+
+    async def fake(question, *, live):
+        return {"tool": "invented", "answer": "invented"}
+
+    async def sleep(seconds):
+        pass
+
+    result = asyncio.run(evaluate(baseline, 20, invoke=fake, sleep=sleep))
+    assert result["attempts"] == 16
+    assert result["passed"] == 0
+    assert all(row["failure"] == "tool or evidence mismatch" for row in result["cases"])
