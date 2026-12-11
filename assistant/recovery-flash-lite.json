@@ -1,0 +1,235 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started_utc": "2026-12-11T16:45:39.268311+00:00",
+  "finished_utc": "2026-12-11T16:50:07.793005+00:00",
+  "request_budget": 19,
+  "attempts": 16,
+  "passed": 15,
+  "total": 16,
+  "cases": [
+    {
+      "case": 4,
+      "question": "Compare examples 1 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 5,
+      "question": "Compare examples 1 and 3.",
+      "tool": "compare_scenarios",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 8,
+      "question": "Why did the model give example 2 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "TimeoutError",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 9,
+      "question": "Compare examples 2 and 1.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [
+        {
+          "failure": "unverified response",
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": "unverified response"
+    },
+    {
+      "case": 10,
+      "question": "Compare examples 2 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 12,
+      "question": "Compare examples 2 and 4.",
+      "tool": "compare_scenarios",
+      "prior_failure": "TimeoutError",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 14,
+      "question": "Why did the model give example 3 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 20,
+      "question": "Why did the model give example 4 this estimate?",
+      "tool": "explain_prediction",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 22,
+      "question": "Compare examples 4 and 2.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 23,
+      "question": "Compare examples 4 and 3.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 24,
+      "question": "Compare examples 4 and 4.",
+      "tool": "compare_scenarios",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 25,
+      "question": "Which model achieved the lowest validation MAE?",
+      "tool": "get_validation",
+      "prior_failure": "TimeoutError",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 26,
+      "question": "How accurate was v1 on the test set?",
+      "tool": "get_model_metrics",
+      "prior_failure": "ServerError HTTP 503",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 27,
+      "question": "What does the prediction interval mean?",
+      "tool": "explain_interval",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 28,
+      "question": "What are the limitations of the dataset?",
+      "tool": "get_model_limitations",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    },
+    {
+      "case": 29,
+      "question": "Which features show distribution drift?",
+      "tool": "get_drift",
+      "prior_failure": "_ResourceExhaustedError HTTP 429",
+      "attempts": [
+        {
+          "failure": null,
+          "http_status": null,
+          "cooldown_seconds": 15.0
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

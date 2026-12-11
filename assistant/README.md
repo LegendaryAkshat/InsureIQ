@@ -71,4 +71,17 @@ The runner spaces request starts at least 13 seconds apart, disables SDK retries
 
 Negative tests inject an incorrect profile, a different tool, two calls, no call and an invented dollar amount. Wrong or missing calls fail closed. Model prose is discarded. A prompt asking for an insurance decision or requesting a key is refused before any model call. The benchmark retains the case and failure type without recording provider payloads or secrets.
 
+## Rerun failed cases
+
+The [recovery evaluation](recovery-results.md) records the quota-blocked Flash run and 15 of 16 verified Flash-Lite cases.
+
+The recovery runner selects only failed live requests from the original report. It preserves their order and does not send local refusal cases. It waits at least 15 seconds after each attempt, uses a 45-second minimum after HTTP 429 and honors a longer numeric Gemini RetryInfo delay. If the provider requests more than two minutes, it stops making requests and records the remaining cases as unattempted. It tries each eligible case once before using any remaining request budget on transient errors. It never retries a mismatched tool result.
+
+```powershell
+uv run --locked python -m insureiq_agent.rerun --max-requests 16 --output ../artifacts/recovery-flash.json
+uv run --locked python -m insureiq_agent.rerun --model gemini-3.5-flash-lite --max-requests 19 --output ../artifacts/recovery-flash-lite.json
+```
+
+Each command can consume paid quota. Use a new output path and choose one model per run. The first command allows one request per case. The second allows up to three additional transient retries. Flash-Lite is an explicit fallback with its own results. To select it for local assistant use, set INSUREIQ_GEMINI_MODEL to gemini-3.5-flash-lite before starting the CLI or bridge. The public demo is unchanged.
+
 After reviewing changes to the evidence, run `uv run --locked python -m insureiq_agent.web --export` to refresh [the dashboard snapshot](../frontend/lib/answers.json). Review any changed expectations before replacing the recorded report. Follow the [Pages release guide](../docs/phase-7.md) for public updates.
