@@ -29,6 +29,7 @@ from .config import Settings
 from .db import Store
 from .predictor import Predictor
 from .schemas import Batch, Comparison, Explanation, Prediction, Profile, Scenarios
+from .telemetry import Telemetry
 
 log = logging.getLogger("uvicorn.error.insureiq")
 
@@ -57,6 +58,11 @@ def failure(request: Request, status: int) -> JSONResponse:
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings or Settings()
     registry = CollectorRegistry()
+    telemetry = Telemetry(registry)
+    reference_path = Path("docs/drift.json")
+    reference = (
+        json.loads(reference_path.read_bytes()) if reference_path.exists() else {}
+    )
     counts = Counter(
         "insureiq_requests", "Requests", ["route", "status"], registry=registry
     )
@@ -89,6 +95,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> Response:
+        telemetry.invalid.inc()
+        telemetry.missing.inc(sum(e["type"] == "missing" for e in exc.errors()))
         return failure(request, 422)
 
     @app.exception_handler(StarletteHTTPException)
@@ -132,6 +140,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             response = failure(request, 500)
         route = getattr(request.scope.get("route"), "path", "unmatched")
         duration = monotonic() - start
+        if request.method == "POST" and route.startswith("/api/v1/"):
+            telemetry.timing(duration * 1000)
         counts.labels(route, str(response.status_code)).inc()
         latency.labels(route).observe(duration)
         response.headers["X-Request-ID"] = request.state.request_id
@@ -185,21 +195,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def predict(
         profile: Profile, model: Annotated[Predictor, Depends(service)]
     ) -> Prediction:
-        return model.predict([profile])[0]
+        result = model.predict([profile])
+        telemetry.observe([profile], result)
+        return result[0]
 
     @app.post("/api/v1/predict/batch")
     def batch(
         body: Batch, model: Annotated[Predictor, Depends(service)]
     ) -> list[Prediction]:
         if len(body.profiles) > config.batch_limit:
+            telemetry.invalid.inc()
             raise HTTPException(422)
-        return model.predict(body.profiles)
+        results = model.predict(body.profiles)
+        telemetry.observe(body.profiles, results)
+        return results
 
     @app.post("/api/v1/compare")
     def compare(
         body: Scenarios, model: Annotated[Predictor, Depends(service)]
     ) -> Comparison:
         a, b = model.predict([body.profile_a, body.profile_b])
+        telemetry.observe([body.profile_a, body.profile_b], [a, b])
         return Comparison(
             a=a, b=b, difference_usd=round(b.estimated_charges - a.estimated_charges, 2)
         )
@@ -208,7 +224,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def explain(
         profile: Profile, model: Annotated[Predictor, Depends(service)]
     ) -> Explanation:
-        return model.explain(profile)
+        explanation = model.explain(profile)
+        telemetry.observe([profile], [explanation.prediction])
+        return explanation
 
     @app.get("/api/v1/models")
     def models(model: Annotated[Predictor, Depends(service)]) -> list[dict[str, Any]]:
@@ -235,6 +253,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "version": model.model.version,
             "markdown": Path("docs/model_card.md").read_text(encoding="utf-8"),
         }
+
+    @app.get("/api/v1/telemetry")
+    def summary(model: Annotated[Predictor, Depends(service)]) -> dict[str, Any]:
+        matched = reference.get("train_sha256") == model.metadata["train_sha256"]
+        return telemetry.snapshot(reference["reference"] if matched else None)
 
     @app.get("/api/v1/activity")
     def activity(model: Annotated[Predictor, Depends(service)]) -> list[dict[str, Any]]:

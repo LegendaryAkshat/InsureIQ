@@ -7,7 +7,7 @@ from backend.app.main import create_app
 def test_routes(client, profile):
     assert client.get("/health").json()["status"] == "ok"
     assert client.get("/ready").json()["version"] == "fixture"
-    assert len(client.get("/openapi.json").json()["paths"]) == 12
+    assert len(client.get("/openapi.json").json()["paths"]) == 13
     base = "/api/v1/"
     p = client.post(base + "predict", json=profile).json()
     assert (
