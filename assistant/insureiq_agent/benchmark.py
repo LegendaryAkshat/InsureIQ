@@ -4,6 +4,8 @@ import argparse
 import asyncio
 import json
 import os
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 from google.adk.models.base_llm import BaseLlm
@@ -27,10 +29,16 @@ class Replay(BaseLlm):
 
 async def evaluate(live=False):
     rows = []
+    started = datetime.now(UTC)
+    next_call = 0.0
+    loop = asyncio.get_running_loop()
     for case in CASES:
         question = case["question"]
         item = resolve(question)
         label = "local refusal" if case["tool"] == "refused" else "tool"
+        if live and label == "tool":
+            await asyncio.sleep(max(0, next_call - loop.time()))
+            next_call = loop.time() + 13
         reason = None
         if (item is None) != (label == "local refusal"):
             reason = "catalog mismatch"
@@ -48,10 +56,13 @@ async def evaluate(live=False):
                 reason = "unverified response"
             except Exception as exc:  # noqa: BLE001 - retain type only, never provider payloads
                 reason = type(exc).__name__
+                code = getattr(exc, "code", None)
+                if isinstance(code, int):
+                    reason += f" HTTP {code}"
         rows.append({"question": question, "category": label, "failure": reason})
-        if live and label == "tool":
-            await asyncio.sleep(2)
-    return {
+        if live:
+            print(len(rows), label, reason or "passed", file=sys.stderr, flush=True)
+    report = {
         "mode": os.environ.get("INSUREIQ_GEMINI_MODEL", "gemini-3.5-flash")
         if live
         else "scripted ADK",
@@ -59,6 +70,16 @@ async def evaluate(live=False):
         "total": len(rows),
         "cases": rows,
     }
+    if live:
+        report["started_utc"] = started.isoformat()
+        report["finished_utc"] = datetime.now(UTC).isoformat()
+        for label in ("tool", "local refusal"):
+            group = [r for r in rows if r["category"] == label]
+            report[label] = {
+                "passed": sum(r["failure"] is None for r in group),
+                "total": len(group),
+            }
+    return report
 
 
 def main():
