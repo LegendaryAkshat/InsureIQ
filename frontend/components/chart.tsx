@@ -2,7 +2,8 @@
 import { useState } from "react";
 import {
   Area,
-  AreaChart,
+  ComposedChart,
+  Bar,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
@@ -56,7 +57,7 @@ export function Charges({ full = false }: { full?: boolean }) {
       </div>
       <div style={{ height: full ? 320 : 236 }}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-          <AreaChart
+          <ComposedChart
             data={training[group]}
             margin={{ left: 0, right: 14, top: 8, bottom: 0 }}
           >
@@ -114,7 +115,17 @@ export function Charges({ full = false }: { full?: boolean }) {
             />
             {(["mean", "median"] as const).map(
               (k, i) =>
-                visible[k] && (
+                visible[k] &&
+                (group !== "age" && group !== "bmi" ? (
+                  <Bar
+                    key={k}
+                    dataKey={k}
+                    fill={i ? "#8973eb" : "#0aa990"}
+                    maxBarSize={52}
+                    radius={[5, 5, 0, 0]}
+                    isAnimationActive={false}
+                  />
+                ) : (
                   <Area
                     key={k}
                     dataKey={k}
@@ -124,13 +135,14 @@ export function Charges({ full = false }: { full?: boolean }) {
                     fill={"url(#" + k + ")"}
                     isAnimationActive={false}
                   />
-                ),
+                )),
             )}
-          </AreaChart>
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
       <small>
-        Training sample · {training.rows} records
+        Training sample · {training[group].reduce((n, row) => n + row.count, 0)}{" "}
+        records shown
         {group === "bmi" ? " · Four-unit bins, lower boundaries shown" : ""}
       </small>
       {full && (

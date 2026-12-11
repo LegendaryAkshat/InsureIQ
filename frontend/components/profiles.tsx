@@ -163,7 +163,10 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
         onReset={reset}
         autoComplete="off"
       >
-        <fieldset disabled={pending} className="min-w-0">
+        <fieldset
+          disabled={pending}
+          className={compare ? "min-w-0" : "min-w-0 singleForm"}
+        >
           <div className="pair">
             <Fields id="a" title={compare ? "Scenario A" : "Profile details"} />
             {compare ? (

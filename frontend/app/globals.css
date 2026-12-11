@@ -742,3 +742,23 @@ th {
     padding: 18px;
   }
 }
+@media (max-width: 720px) {
+  .singleForm {
+    display: grid;
+    gap: 16px;
+  }
+  .singleForm .pair {
+    display: contents;
+  }
+  .singleForm .actions {
+    grid-row: 2;
+    margin: 0;
+  }
+  .singleForm .empty {
+    min-height: 165px;
+  }
+  .fields input,
+  .fields select {
+    font-size: 16px;
+  }
+}
