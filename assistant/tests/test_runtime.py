@@ -49,7 +49,8 @@ def test_refuse_before_credentials(monkeypatch):
         asyncio.run(ask("Compare examples 1 and 2.", live=True))
 
 
-def test_gemini_sdk_request_is_bounded(monkeypatch):
+@pytest.mark.parametrize("reverse", [False, True])
+def test_gemini_sdk_request_is_bounded(monkeypatch, reverse):
     from google.genai.models import AsyncModels
 
     from insureiq_agent.tools import TOOLS
@@ -58,12 +59,18 @@ def test_gemini_sdk_request_is_bounded(monkeypatch):
 
     async def intercept(self, *, model, contents, config, **kwargs):
         seen.append(model)
-        assert contents[-1].parts[0].text == "Compare examples 1 and 2."
+        assert contents[-1].parts[0].text == "Compare examples 2 and 1."
+        assert "first=A and second=B in the order written" in str(
+            config.system_instruction
+        )
         assert {
             decl.name for tool in config.tools for decl in tool.function_declarations
         } == set(TOOLS)
         part = types.Part.from_function_call(
-            name="compare_scenarios", args={"first": "1", "second": "2"}
+            name="compare_scenarios",
+            args={"first": "1", "second": "2"}
+            if reverse
+            else {"first": "2", "second": "1"},
         )
         return types.GenerateContentResponse(
             candidates=[
@@ -80,6 +87,11 @@ def test_gemini_sdk_request_is_bounded(monkeypatch):
     monkeypatch.setenv("GOOGLE_GENAI_USE_ENTERPRISE", "false")
     monkeypatch.delenv("INSUREIQ_GEMINI_MODEL", raising=False)
     monkeypatch.setattr(AsyncModels, "generate_content", intercept)
-    result = asyncio.run(ask("compare examples 1 and 2", live=True))
+    question = "compare examples 2 and 1"
+    if reverse:
+        with pytest.raises(Unverified, match="incorrect tool arguments"):
+            asyncio.run(ask(question, live=True))
+    else:
+        result = asyncio.run(ask(question, live=True))
+        assert "-3,748.73" in result["answer"]
     assert seen == ["gemini-3.5-flash"]
-    assert "+3,748.73" in result["answer"]

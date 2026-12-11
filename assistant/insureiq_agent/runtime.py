@@ -92,7 +92,13 @@ async def ask(question: str, *, live=False, model=None) -> dict:
     agent = LlmAgent(
         name="insureiq",
         model=model,
-        instruction="Select exactly one provided function for the question. IDs are strings. Preserve comparison order. Never compute, answer directly or invent facts.",
+        instruction=(
+            "Select exactly one provided function for the question. IDs are strings. "
+            "For 'Compare examples A and B', call compare_scenarios with first=A "
+            "and second=B in the order written. For example, 'Compare examples "
+            '4 and 3.\' means first="4" and second="3". '
+            "Never sort the IDs or compute the answer yourself."
+        ),
         tools=list(TOOLS.values()),
         before_tool_callback=gate,
     )
@@ -116,6 +122,12 @@ async def ask(question: str, *, live=False, model=None) -> dict:
     finally:
         await runner.close()
     expected = TOOLS[item.tool](**item.args)
-    if calls != [(item.tool, item.args)] or responses != [(item.tool, expected)]:
-        raise Unverified("Gemini did not produce one verified tool result.")
+    if len(calls) != 1:
+        raise Unverified("Expected exactly one tool call.")
+    if calls[0][0] != item.tool:
+        raise Unverified("Gemini selected the wrong tool.")
+    if calls[0][1] != item.args:
+        raise Unverified("Gemini supplied incorrect tool arguments.")
+    if responses != [(item.tool, expected)]:
+        raise Unverified("Gemini did not return the expected tool result.")
     return {**expected, "tool": item.tool}
