@@ -42,6 +42,7 @@ def test_fail_closed(options):
 
 
 def test_refuse_before_credentials(monkeypatch):
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: None)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     assert asyncio.run(ask("Show my private claims", live=True))["answer"] == REFUSAL
     with pytest.raises(Unverified):

@@ -62,11 +62,19 @@ async def ask(question: str, *, live=False, model=None) -> dict:
     if not live and model is None:
         return {**TOOLS[item.tool](**item.args), "tool": item.tool}
     if model is None:
+        from pathlib import Path
+
+        from dotenv import load_dotenv
+        from google.adk.models.google_llm import Gemini
+        from google.genai import types
+
+        load_dotenv(Path(__file__).resolve().parents[1] / ".env", interpolate=False)
         if not os.getenv("GOOGLE_API_KEY"):
             raise Unverified("Set GOOGLE_API_KEY locally to enable Gemini.")
         model = os.getenv("INSUREIQ_GEMINI_MODEL", "gemini-3.5-flash")
         if not model.startswith("gemini-"):
             raise Unverified("Use a Gemini model ID.")
+        model = Gemini(model=model, retry_options=types.HttpRetryOptions(attempts=1))
     from google.adk.agents import LlmAgent
     from google.adk.agents.run_config import RunConfig
     from google.adk.runners import InMemoryRunner
