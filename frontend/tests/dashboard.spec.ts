@@ -51,6 +51,7 @@ for (const width of [1440, 390])
       "/analytics",
       "/model-lab",
       "/monitoring",
+      "/assistant",
     ]) {
       await page.goto(route);
       await expect(page.locator("h1")).toBeVisible();

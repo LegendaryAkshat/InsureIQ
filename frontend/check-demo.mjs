@@ -46,6 +46,7 @@ try {
     "monitoring/",
     "predict/",
     "compare/",
+    "assistant/",
   ]) {
     await page.goto(root + name, { waitUntil: "load", timeout: 90000 });
     await expect(page.locator("h1")).toBeVisible();
@@ -65,6 +66,13 @@ try {
         page.getByText(gallery ? /B . A / : /B . A . \$0.00/),
       ).toBeVisible();
     }
+    if (name === "assistant/") {
+      await page
+        .getByRole("combobox", { name: "Topic" })
+        .selectOption("get_validation", {timeout:5000});
+      await expect(page.getByText(/Tuned XGBoost trial/)).toBeVisible();
+      await expect(page.getByText("Verify with Gemini")).toHaveCount(0);
+    }
     if (gallery) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState("networkidle");
@@ -79,7 +87,7 @@ try {
     }
   }
   expect([...new Set(errors)]).toEqual([]);
-  console.log("Six demo routes passed with no API requests");
+  console.log("Seven demo routes passed with no API requests");
 } finally {
   await browser.close();
 }

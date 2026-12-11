@@ -6,6 +6,7 @@ import {
   Activity,
   ArrowUpRight,
   BookOpen,
+  Bot,
   Calculator,
   ChartNoAxesCombined,
   Columns2,
@@ -26,6 +27,7 @@ const routes = [
   ["/analytics", "Analytics", ChartNoAxesCombined],
   ["/model-lab", "Model Lab", FlaskConical],
   ["/monitoring", "Monitoring", Activity],
+  ["/assistant", "Assistant", Bot],
 ] as const;
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname().replace(/\/$/, "") || "/";

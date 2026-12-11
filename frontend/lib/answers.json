@@ -1,0 +1,176 @@
+[
+  {
+    "question": "What is the prediction for example 1?",
+    "tool": "get_prediction",
+    "answer": "Synthetic example 1 has estimated annual charges of $6,094.46. The 90% prediction interval spans $1,985.52 to $10,203.39.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Why did the model give example 1 this estimate?",
+    "tool": "explain_prediction",
+    "answer": "Example 1 starts at a model baseline of $13,474.92. The three largest contributions are smoker bmi interaction -3,651.87 USD, age -1,632.27 USD, age bmi interaction -633.63 USD. Including all remaining terms gives $6,094.46. These associations do not establish causes.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 1 and 1.",
+    "tool": "compare_scenarios",
+    "answer": "Example 1 is $6,094.46 and example 1 is $6,094.46. The second minus the first is +0.00 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 1 and 2.",
+    "tool": "compare_scenarios",
+    "answer": "Example 1 is $6,094.46 and example 2 is $9,843.19. The second minus the first is +3,748.73 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 1 and 3.",
+    "tool": "compare_scenarios",
+    "answer": "Example 1 is $6,094.46 and example 3 is $5,152.29. The second minus the first is -942.17 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 1 and 4.",
+    "tool": "compare_scenarios",
+    "answer": "Example 1 is $6,094.46 and example 4 is $43,280.33. The second minus the first is +37,185.87 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "What is the prediction for example 2?",
+    "tool": "get_prediction",
+    "answer": "Synthetic example 2 has estimated annual charges of $9,843.19. The 90% prediction interval spans $5,734.26 to $13,952.13.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Why did the model give example 2 this estimate?",
+    "tool": "explain_prediction",
+    "answer": "Example 2 starts at a model baseline of $13,474.92. The three largest contributions are smoker bmi interaction -3,734.68 USD, age +1,207.50 USD, smoker age interaction -580.36 USD. Including all remaining terms gives $9,843.19. These associations do not establish causes.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 2 and 1.",
+    "tool": "compare_scenarios",
+    "answer": "Example 2 is $9,843.19 and example 1 is $6,094.46. The second minus the first is -3,748.73 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 2 and 2.",
+    "tool": "compare_scenarios",
+    "answer": "Example 2 is $9,843.19 and example 2 is $9,843.19. The second minus the first is +0.00 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 2 and 3.",
+    "tool": "compare_scenarios",
+    "answer": "Example 2 is $9,843.19 and example 3 is $5,152.29. The second minus the first is -4,690.90 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 2 and 4.",
+    "tool": "compare_scenarios",
+    "answer": "Example 2 is $9,843.19 and example 4 is $43,280.33. The second minus the first is +33,437.14 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "What is the prediction for example 3?",
+    "tool": "get_prediction",
+    "answer": "Synthetic example 3 has estimated annual charges of $5,152.29. The 90% prediction interval spans $1,043.36 to $9,261.23.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Why did the model give example 3 this estimate?",
+    "tool": "explain_prediction",
+    "answer": "Example 3 starts at a model baseline of $13,474.92. The three largest contributions are smoker bmi interaction -3,797.71 USD, age -2,238.33 USD, children -614.41 USD. Including all remaining terms gives $5,152.29. These associations do not establish causes.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 3 and 1.",
+    "tool": "compare_scenarios",
+    "answer": "Example 3 is $5,152.29 and example 1 is $6,094.46. The second minus the first is +942.17 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 3 and 2.",
+    "tool": "compare_scenarios",
+    "answer": "Example 3 is $5,152.29 and example 2 is $9,843.19. The second minus the first is +4,690.90 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 3 and 3.",
+    "tool": "compare_scenarios",
+    "answer": "Example 3 is $5,152.29 and example 3 is $5,152.29. The second minus the first is +0.00 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 3 and 4.",
+    "tool": "compare_scenarios",
+    "answer": "Example 3 is $5,152.29 and example 4 is $43,280.33. The second minus the first is +38,128.04 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "What is the prediction for example 4?",
+    "tool": "get_prediction",
+    "answer": "Synthetic example 4 has estimated annual charges of $43,280.33. The 90% prediction interval spans $39,171.40 to $47,389.27.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Why did the model give example 4 this estimate?",
+    "tool": "explain_prediction",
+    "answer": "Example 4 starts at a model baseline of $13,474.92. The three largest contributions are smoker bmi interaction +21,438.10 USD, smoker age interaction +2,605.41 USD, age +2,118.91 USD. Including all remaining terms gives $43,280.33. These associations do not establish causes.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 4 and 1.",
+    "tool": "compare_scenarios",
+    "answer": "Example 4 is $43,280.33 and example 1 is $6,094.46. The second minus the first is -37,185.87 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 4 and 2.",
+    "tool": "compare_scenarios",
+    "answer": "Example 4 is $43,280.33 and example 2 is $9,843.19. The second minus the first is -33,437.14 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 4 and 3.",
+    "tool": "compare_scenarios",
+    "answer": "Example 4 is $43,280.33 and example 3 is $5,152.29. The second minus the first is -38,128.04 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Compare examples 4 and 4.",
+    "tool": "compare_scenarios",
+    "answer": "Example 4 is $43,280.33 and example 4 is $43,280.33. The second minus the first is +0.00 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json"
+  },
+  {
+    "question": "Which model achieved the lowest validation MAE?",
+    "tool": "get_validation",
+    "answer": "XGBoost (expanded inputs) led the benchmark at $2,535.15 MAE. Tuned XGBoost trial 26 achieved $2,514.48 on the same training folds. These are validation scores.",
+    "source": "docs/results.md"
+  },
+  {
+    "question": "How accurate was v1 on the test set?",
+    "tool": "get_model_metrics",
+    "answer": "On 201 held-out rows, v1 had MAE $2,629.69, RMSE $4,691.12 and R\u00b2 0.8251. MAE is the average absolute dollar error.",
+    "source": "docs/evaluation.json"
+  },
+  {
+    "question": "What does the prediction interval mean?",
+    "tool": "explain_interval",
+    "answer": "Calibration used 201 separate records to set the interval radius from absolute errors. The nominal 90% intervals covered 181 of 201 test charges (90.05%). Coverage across similar cases cannot guarantee an individual outcome.",
+    "source": "docs/evaluation.json"
+  },
+  {
+    "question": "What are the limitations of the dataset?",
+    "tool": "get_model_limitations",
+    "answer": "This offline XGBoost regression candidate estimates annual medical charges in USD for educational analysis of the Medical Cost dataset. It has no production approval. Do not use it for quotes, eligibility, underwriting, medical advice or future expenditure guarantees. These bounds describe this dataset only. The small US sample has limited demographic coverage, potential bias and no longitudinal history, detailed diagnoses, treatment information or verified future pricing. It cannot represent Indian healthcare costs. There is no patient identifier to verify person-level independence.",
+    "source": "docs/model_card.md"
+  },
+  {
+    "question": "Which features show distribution drift?",
+    "tool": "get_drift",
+    "answer": "The simulation shifted age (PSI 1.5316) and smoking status (Jensen-Shannon divergence 0.0571 bits). There is no live accuracy evidence in this simulation.",
+    "source": "docs/drift.json"
+  }
+]
