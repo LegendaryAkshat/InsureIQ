@@ -5,13 +5,14 @@ import joblib
 import pandas as pd
 import pytest
 
+from ml import report
 from ml.evaluate import evaluate, holdout, save, selected
 from ml.prepare import prepare
 from ml.training_data import training_data
 from tests.test_benchmark import sample
 
 
-def test_frozen_replay(tmp_path):
+def test_frozen_replay(tmp_path, monkeypatch):
     raw = tmp_path / "input.csv"
     frame = sample()
     pd.concat([frame, frame.assign(charges=frame.charges + 1)]).to_csv(raw, index=False)
@@ -48,3 +49,9 @@ def test_frozen_replay(tmp_path):
     holdout(folder, "test.csv", seen)
     with pytest.raises(ValueError, match="overlapping"):
         holdout(folder, "test.csv", seen)
+    monkeypatch.setattr(report, "training_data", lambda: data)
+    report.publish(out, tmp_path)
+    assert (tmp_path / "explanations.png").read_bytes().startswith(b"\x89PNG")
+    (out / "model.joblib").write_bytes(b"corrupt")
+    with pytest.raises(ValueError, match="mismatch"):
+        report.verify(out)
