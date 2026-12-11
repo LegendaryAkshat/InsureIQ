@@ -67,6 +67,10 @@ uv run --locked mypy ml backend/app backend/smoke.py
 
 Tests use synthetic fixtures. Keep raw and derived records out of Git. See the [data card](data/README.md) for accepted fields and limitations.
 
+## Deployment
+
+Explore the [precomputed demo](https://legendaryakshat.github.io/InsureIQ-Demo/) with four synthetic profiles. See the [deployment guide](docs/phase-7.md) for Docker Compose, test evidence and the staged cloud release.
+
 ## License
 
 MIT for original code. Dataset terms are separate.

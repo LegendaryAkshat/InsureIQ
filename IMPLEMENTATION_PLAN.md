@@ -7,7 +7,8 @@
 - [x] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests. See [API verification](docs/api_reference.md).
 - [x] 5. Exercise six Next.js pages, responsive themes, keyboard navigation, downloads and failures against the API. See [dashboard verification](docs/phase-5.md).
 - [x] 6. Verify MLflow lineage, integrity and promotion gates, aggregate telemetry and synthetic drift detection. See [lifecycle verification](docs/phase-6.md).
-- [ ] 7. Run coverage, CI, Docker smoke and end-to-end tests. Verify labelled precomputed Pages demo and approved cloud release with quotas.
+- [x] 7a. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). See [release evidence](docs/phase-7.md).
+- [ ] 7b. Approve cloud budget, project and quotas, then deploy and verify the authenticated service.
 - [ ] 8. Publish reproducible results, cards and screenshots. Optional ADK extension requires synthetic inputs and at least 30 grounded tool evaluations.
 
 ## Dependencies and risks

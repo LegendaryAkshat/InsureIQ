@@ -1,0 +1,68 @@
+name: Private Cloud Run release
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Full main revision with passing CI and approved budget
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency: insureiq-production
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.reviewed_sha == github.sha
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT }}
+      REGION: ${{ vars.GCP_REGION }}
+      RUNTIME: ${{ vars.RUNTIME_ACCOUNT }}
+      BUCKET: ${{ vars.MODEL_BUCKET }}
+      PIN: ${{ vars.MODEL_SHA256 }}
+      DB_VERSION: ${{ vars.DB_SECRET_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require passing CI and approval for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ vars.APPROVED_RELEASE_SHA }}
+        run: |
+          set -eu
+          test "$APPROVED" = "$GITHUB_SHA"
+          test -n "$PROJECT" && test -n "$REGION" && test -n "$RUNTIME" && test -n "$BUCKET" || exit 1
+          [[ "$PIN" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$DB_VERSION" =~ ^[1-9][0-9]*$ ]]
+          test "$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --branch main --event push --limit 1 --json conclusion --jq '.[0].conclusion')" = success
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Build and release the private API
+        id: release
+        run: bash deployment/release.sh
+      - uses: google-github-actions/auth@v3
+        id: smoke
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ steps.release.outputs.url }}
+          id_token_include_email: true
+      - name: Check readiness and the pinned synthetic example
+        env:
+          url: ${{ steps.release.outputs.url }}
+          token: ${{ steps.smoke.outputs.id_token }}
+        shell: bash
+        run: |
+          curl -fsS --retry 3 -H "Authorization: Bearer $token" "$url/ready" | jq -e '.status=="ready" and .version=="v1"'
+          jq '.explanations.synthetic_example.profile' docs/evaluation.json | \
+            curl -fsS -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data-binary @- "$url/api/v1/predict" | \
+            jq -e '.estimated_charges==6094.46'
