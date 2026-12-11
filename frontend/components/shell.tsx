@@ -18,7 +18,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { base, useRead } from "@/lib/api";
+import { base, useRead, demo, cardPath } from "@/lib/api";
 const routes = [
   ["/", "Overview", LayoutDashboard],
   ["/predict", "Predict", Calculator],
@@ -28,7 +28,7 @@ const routes = [
   ["/monitoring", "Monitoring", Activity],
 ] as const;
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
+  const path = usePathname().replace(/\/$/, "") || "/";
   const [collapsed, toggle] = useState(false);
   const [dark, theme] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
@@ -71,9 +71,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
       <div className="sideFoot">
-        <a href={base + "/docs"} target="_blank" rel="noreferrer">
+        <a
+          href={demo ? cardPath : base + "/docs"}
+          target="_blank"
+          rel="noreferrer"
+        >
           <BookOpen size={18} />
-          API docs
+          {demo ? "Model card" : "API docs"}
           <ArrowUpRight size={15} className="ml-auto" />
         </a>
         <div className="model">
@@ -127,10 +131,17 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <button
             className={"status " + (error ? "offline" : "")}
             onClick={refresh}
-            title="Refresh API status"
+            disabled={demo}
+            title={demo ? "Fixed examples only" : "Refresh API status"}
           >
             <i />
-            {error ? "API offline" : data ? "API online" : "Checking API"}
+            {demo
+              ? "Precomputed demo"
+              : error
+                ? "API offline"
+                : data
+                  ? "API online"
+                  : "Checking API"}
           </button>
           <button
             className="icon"

@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+export const demo = process.env.NEXT_PUBLIC_DEMO === "1";
+export const cardPath = (demo ? "/InsureIQ-Demo" : "") + "/model-card.md";
 export const base = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 export async function api<T>(
   path: string,
@@ -39,6 +41,7 @@ export function useRead<T>(path: string) {
   const [key, setKey] = useState(0);
   const refresh = useCallback(() => setKey((v) => v + 1), []);
   useEffect(() => {
+    if (demo) return;
     const ctrl = new AbortController();
     setError("");
     setData(undefined);

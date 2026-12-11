@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Title, DownloadReport, Stats, Notice } from "@/components/common";
-import { useRead, percent } from "@/lib/api";
+import { demo, useRead, percent } from "@/lib/api";
 import { Worker, Simulation, type Telemetry } from "@/components/telemetry";
 import experiment from "../../../docs/drift.json";
 type Entry = {
@@ -27,6 +27,16 @@ export default function Monitoring() {
   const activity = useRead<Entry[]>("/api/v1/activity");
   const drift = useRead<Drift>("/api/v1/drift");
   const telemetry = useRead<Telemetry>("/api/v1/telemetry");
+  if (demo)
+    return (
+      <>
+        <Title
+          title="Monitoring"
+          description="This precomputed demo shows a simulated distribution shift. Live request history and telemetry are unavailable."
+        />
+        <Simulation />
+      </>
+    );
   const data = activity.data;
   const info = drift.data;
   const refresh = () => {

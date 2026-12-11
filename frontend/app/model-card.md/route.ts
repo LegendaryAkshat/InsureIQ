@@ -6,10 +6,15 @@ export async function GET() {
     path.resolve(process.cwd(), "../docs/model_card.md"),
     "utf8",
   );
-  return new Response(text, {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Content-Disposition": "attachment; filename=insureiq-model-card.md",
+  return new Response(
+    process.env.NEXT_PUBLIC_DEMO === "1"
+      ? text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      : text,
+    {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Disposition": "attachment; filename=insureiq-model-card.md",
+      },
     },
-  });
+  );
 }

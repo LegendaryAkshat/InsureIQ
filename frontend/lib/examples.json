@@ -1,0 +1,182 @@
+[
+  {
+    "profile": {
+      "age": 35,
+      "sex": "male",
+      "bmi": 27.5,
+      "children": 1,
+      "smoker": "no",
+      "region": "southwest"
+    },
+    "result": {
+      "prediction": {
+        "estimated_charges": 6094.46,
+        "currency": "USD",
+        "prediction_interval": {
+          "lower": 1985.52,
+          "upper": 10203.39,
+          "nominal_coverage": 0.9
+        },
+        "model": {
+          "name": "XGBoost",
+          "version": "v1"
+        },
+        "warnings": [],
+        "disclaimer": "Educational medical charge estimate only. Not an insurance quote or medical advice."
+      },
+      "baseline": 13474.9208984375,
+      "contributions": {
+        "age": -1632.274169921875,
+        "bmi": -550.2197875976562,
+        "children": 34.634910583496094,
+        "age_squared": -211.29664611816406,
+        "bmi_squared": -50.02762985229492,
+        "smoker_bmi_interaction": -3651.873779296875,
+        "smoker_age_interaction": -537.8136596679688,
+        "age_bmi_interaction": -633.6253662109375,
+        "has_dependents": 16.47917366027832,
+        "sex": -1.6880621910095215,
+        "smoker": -26.53473472595215,
+        "region": -234.77264404296875,
+        "age_group": -5.7930474281311035,
+        "bmi_group": 104.34750366210938
+      },
+      "interpretation": "Signed USD contributions explain model behavior, not causal effects."
+    }
+  },
+  {
+    "profile": {
+      "age": 45,
+      "sex": "male",
+      "bmi": 27.5,
+      "children": 1,
+      "smoker": "no",
+      "region": "southwest"
+    },
+    "result": {
+      "prediction": {
+        "estimated_charges": 9843.19,
+        "currency": "USD",
+        "prediction_interval": {
+          "lower": 5734.26,
+          "upper": 13952.13,
+          "nominal_coverage": 0.9
+        },
+        "model": {
+          "name": "XGBoost",
+          "version": "v1"
+        },
+        "warnings": [],
+        "disclaimer": "Educational medical charge estimate only. Not an insurance quote or medical advice."
+      },
+      "baseline": 13474.9208984375,
+      "contributions": {
+        "age": 1207.504150390625,
+        "bmi": -536.4202270507812,
+        "children": 46.710792541503906,
+        "age_squared": 212.39767456054688,
+        "bmi_squared": -51.78730392456055,
+        "smoker_bmi_interaction": -3734.68115234375,
+        "smoker_age_interaction": -580.3582153320312,
+        "age_bmi_interaction": -84.05796813964844,
+        "has_dependents": 16.47917366027832,
+        "sex": -1.6880621910095215,
+        "smoker": -32.68769454956055,
+        "region": -200.3896713256836,
+        "age_group": 2.8965234756469727,
+        "bmi_group": 104.34750366210938
+      },
+      "interpretation": "Signed USD contributions explain model behavior, not causal effects."
+    }
+  },
+  {
+    "profile": {
+      "age": 28,
+      "sex": "female",
+      "bmi": 23.0,
+      "children": 0,
+      "smoker": "no",
+      "region": "northeast"
+    },
+    "result": {
+      "prediction": {
+        "estimated_charges": 5152.29,
+        "currency": "USD",
+        "prediction_interval": {
+          "lower": 1043.36,
+          "upper": 9261.23,
+          "nominal_coverage": 0.9
+        },
+        "model": {
+          "name": "XGBoost",
+          "version": "v1"
+        },
+        "warnings": [],
+        "disclaimer": "Educational medical charge estimate only. Not an insurance quote or medical advice."
+      },
+      "baseline": 13474.9208984375,
+      "contributions": {
+        "age": -2238.32666015625,
+        "bmi": -561.5388793945312,
+        "children": -614.4119873046875,
+        "age_squared": -210.1029815673828,
+        "bmi_squared": -49.59587478637695,
+        "smoker_bmi_interaction": -3797.71435546875,
+        "smoker_age_interaction": -570.1932373046875,
+        "age_bmi_interaction": -518.0531005859375,
+        "has_dependents": -27.447498321533203,
+        "sex": 3.1801185607910156,
+        "smoker": -26.212251663208008,
+        "region": 274.10975456237793,
+        "age_group": 2.8965234756469727,
+        "bmi_group": 10.786357879638672
+      },
+      "interpretation": "Signed USD contributions explain model behavior, not causal effects."
+    }
+  },
+  {
+    "profile": {
+      "age": 52,
+      "sex": "female",
+      "bmi": 32.0,
+      "children": 2,
+      "smoker": "yes",
+      "region": "northwest"
+    },
+    "result": {
+      "prediction": {
+        "estimated_charges": 43280.33,
+        "currency": "USD",
+        "prediction_interval": {
+          "lower": 39171.4,
+          "upper": 47389.27,
+          "nominal_coverage": 0.9
+        },
+        "model": {
+          "name": "XGBoost",
+          "version": "v1"
+        },
+        "warnings": [],
+        "disclaimer": "Educational medical charge estimate only. Not an insurance quote or medical advice."
+      },
+      "baseline": 13474.9208984375,
+      "contributions": {
+        "age": 2118.908935546875,
+        "bmi": 1391.8082275390625,
+        "children": 354.1307373046875,
+        "age_squared": 190.699462890625,
+        "bmi_squared": 107.45745849609375,
+        "smoker_bmi_interaction": 21438.1015625,
+        "smoker_age_interaction": 2605.4111328125,
+        "age_bmi_interaction": 1282.69091796875,
+        "has_dependents": 9.620628356933594,
+        "sex": 10.474685668945312,
+        "smoker": 145.62673950195312,
+        "region": 144.06610870361328,
+        "age_group": 2.300697088241577,
+        "bmi_group": 4.116602897644043
+      },
+      "interpretation": "Signed USD contributions explain model behavior, not causal effects."
+    }
+  }
+]

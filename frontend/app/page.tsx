@@ -15,7 +15,7 @@ import { Charges, Bars } from "@/components/chart";
 import { Stats } from "@/components/common";
 import Wave from "@/components/wave";
 import report from "../../docs/evaluation.json";
-import { percent, usd } from "@/lib/api";
+import { demo, percent, usd } from "@/lib/api";
 export default function Home() {
   const m = report.metrics.primary.all;
   return (
@@ -25,7 +25,9 @@ export default function Home() {
         <div className="heroText">
           <div className="eyebrow">
             <BrainCircuit size={17} />
-            EXPLAINABLE MACHINE LEARNING
+            {demo
+              ? "PRECOMPUTED DEMO · NO LIVE INFERENCE"
+              : "EXPLAINABLE MACHINE LEARNING"}
           </div>
           <h1>Medical cost insights</h1>
           <p>
@@ -35,7 +37,8 @@ export default function Home() {
           <div className="actions">
             <Button asChild>
               <Link href="/predict">
-                New prediction <ArrowRight size={17} />
+                {demo ? "Explore examples" : "New prediction"}{" "}
+                <ArrowRight size={17} />
               </Link>
             </Button>
             <Button variant="outline" asChild>

@@ -1,0 +1,67 @@
+import { chromium, expect } from "@playwright/test";
+import { resolve, sep } from "node:path";
+import { existsSync } from "node:fs";
+const local = !process.env.DEMO_URL;
+const root = process.env.DEMO_URL || "http://localhost/InsureIQ-Demo/";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  if (!local)
+    page.on("request", (request) => {
+      if (!request.url().startsWith(root) || request.url().includes("/api/"))
+        errors.push(request.url());
+    });
+  if (local)
+    await page.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (!url.startsWith(root) || url.includes("/api/")) {
+        errors.push(url);
+        return route.abort();
+      }
+
+      let file = decodeURIComponent(
+        new URL(url).pathname.slice(new URL(root).pathname.length),
+      );
+      if (!file || file.endsWith("/")) file += "index.html";
+      const path = resolve("out", file);
+      if (!path.startsWith(resolve("out") + sep) || !existsSync(path)) {
+        errors.push(file);
+        return route.abort();
+      }
+      return route.fulfill({ path });
+    });
+  for (const name of [
+    "",
+    "analytics/",
+    "model-lab/",
+    "monitoring/",
+    "predict/",
+    "compare/",
+  ]) {
+    await page.goto(root + name, { waitUntil: "load", timeout: 90000 });
+    await expect(page.locator("h1")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+    if (name === "predict/") {
+      await page
+        .getByText("Show estimate", { exact: true })
+        .click({ timeout: 5000 });
+      await expect(page.getByText("$6,094.46")).toBeVisible();
+    }
+    if (name === "compare/") {
+      await page.locator("select").last().selectOption("0");
+      await page.getByRole("button", { name: "Compare scenarios" }).click();
+      await expect(page.getByText(/B . A . \$0.00/)).toBeVisible();
+    }
+  }
+  expect([...new Set(errors)]).toEqual([]);
+  console.log("Six demo routes passed with no API requests");
+} finally {
+  await browser.close();
+}

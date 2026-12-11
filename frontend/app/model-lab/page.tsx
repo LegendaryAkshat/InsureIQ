@@ -1,4 +1,5 @@
 "use client";
+import { cardPath } from "@/lib/api";
 import { useState } from "react";
 import { Database, Focus, ShieldCheck, Wallet } from "lucide-react";
 import { Title, DownloadReport, Stats } from "@/components/common";
@@ -126,7 +127,7 @@ export default function Lab() {
           eligibility, premium decisions or medical advice. No production
           approval has been granted.
         </p>
-        <a href="/model-card.md" download className="textLink mt-4">
+        <a href={cardPath} download className="textLink mt-4">
           Download full model card ↓
         </a>
       </section>

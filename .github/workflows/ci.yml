@@ -81,3 +81,11 @@ jobs:
         run: docker compose logs --tail 60
       - if: always() && env.POSTGRES_PASSWORD != ''
         run: docker compose down --volumes
+      - name: Verify the static Pages export without an API
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_DEMO: '1'
+        run: |
+          npm run build
+          node prepare-pages.mjs
+          node check-demo.mjs

@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { ArrowRight, Calculator, RotateCcw } from "lucide-react";
-import { api, usd } from "@/lib/api";
+import examples from "@/lib/examples.json";
+import { demo, api, usd } from "@/lib/api";
 import { Button } from "./ui/button";
 import { Title, Notice, DownloadReport } from "./common";
 import { Bars } from "./chart";
@@ -15,7 +16,7 @@ type Estimate = {
   };
   warnings: string[];
   disclaimer: string;
-  inference_time_ms: number;
+  inference_time_ms?: number;
 };
 type Explanation = {
   prediction: Estimate;
@@ -35,6 +36,35 @@ const choices = [
   ["region", "US region", ["southwest", "southeast", "northwest", "northeast"]],
 ] as const;
 function Fields({ id, title }: { id: string; title: string }) {
+  if (demo)
+    return (
+      <fieldset className="card min-w-0">
+        <legend className="sr-only">{title}</legend>
+        <h2>{title}</h2>
+        <label>
+          Fixed example
+          <select
+            className="w-full"
+            name={id + "example"}
+            defaultValue={id === "b" ? 1 : 0}
+          >
+            {examples.map(({ profile: p }, i) => (
+              <option key={i} value={i}>
+                {i + 1} · Age {p.age} · BMI {p.bmi}
+              </option>
+            ))}
+          </select>
+        </label>
+        <ol className="sub mt-4">
+          {examples.map(({ profile: p }, i) => (
+            <li key={i}>
+              {i + 1}. Age {p.age}, {p.sex}, BMI {p.bmi}, {p.children}{" "}
+              dependents, smoker {p.smoker}, {p.region}
+            </li>
+          ))}
+        </ol>
+      </fieldset>
+    );
   return (
     <fieldset className="card">
       <legend className="sr-only">{title}</legend>
@@ -95,7 +125,7 @@ function EstimateCard({ value, label }: { value: Estimate; label: string }) {
       </div>
       <p className="sub">
         {value.model.name} · {value.model.version} ·{" "}
-        {value.inference_time_ms.toFixed(1)} ms
+        {demo ? "Precomputed" : value.inference_time_ms?.toFixed(1) + " ms"}
       </p>
       {value.warnings.map((w) => (
         <p key={w}>{w}</p>
@@ -123,6 +153,23 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
       ]);
     }
     reset();
+    if (demo) {
+      const first = examples[Number(data.get("aexample"))].result;
+      const a = first.prediction;
+      const b = examples[Number(data.get("bexample"))].result.prediction;
+      set(
+        compare
+          ? {
+              a,
+              b,
+              difference_usd:
+                Math.round((b.estimated_charges - a.estimated_charges) * 100) /
+                100,
+            }
+          : first,
+      );
+      return;
+    }
     busy(true);
     try {
       set(
@@ -145,15 +192,17 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
       <Title
         title={compare ? "Compare scenarios" : "Predict medical charges"}
         description={
-          compare
-            ? "Change a hypothetical profile to see how estimated annual charges differ."
-            : "Use a hypothetical profile to estimate annual medical charges in USD."
+          demo
+            ? "Precomputed estimates for four synthetic profiles. No live inference or personal data entry."
+            : compare
+              ? "Change a hypothetical profile to see how estimated annual charges differ."
+              : "Use a hypothetical profile to estimate annual medical charges in USD."
         }
       >
         {result && (
           <DownloadReport
             name={compare ? "comparison" : "prediction"}
-            data={result}
+            data={demo ? { precomputed: true, ...result } : result}
           />
         )}
       </Title>
@@ -194,7 +243,9 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
                 ? "Calculating…"
                 : compare
                   ? "Compare scenarios"
-                  : "Calculate estimate"}
+                  : demo
+                    ? "Show estimate"
+                    : "Calculate estimate"}
               <ArrowRight size={17} />
             </Button>
             <Button type="reset" variant="outline">
