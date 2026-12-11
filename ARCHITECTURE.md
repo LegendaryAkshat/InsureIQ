@@ -5,10 +5,10 @@ InsureIQ studies annual US medical charges in USD for educational use. It cannot
 ## Offline boundary
 A local CSV enters a strict schema check. Record its byte checksum, remove repeated exact records before allocation and publish three disjoint partitions with a manifest. Identical rows could represent different people. Without patient identifiers we can only establish row independence. Keep high charges. Restrict exploratory decisions, preprocessing fits, ablation and five-fold selection to training rows. Use calibration rows for absolute residual quantiles and reserve test rows for frozen release reporting.
 
-## Planned serving boundary
-Training will register pipeline, schema, checksum, calibration and model card together. FastAPI will verify trusted artifacts once at startup. Next.js calls the API over HTTPS. SQLAlchemy and Alembic manage PostgreSQL summaries only. Exclude profiles from persistence and logs. Restrict origins, batch size, rate and metrics access. Drift cannot measure accuracy without outcomes.
+## Serving boundary
+Offline evaluation exports the pipeline, schema, checksums and calibration. FastAPI verifies the pinned bundle once at startup. The planned Next.js client will use the [HTTP API](docs/api_reference.md). SQLAlchemy and Alembic manage PostgreSQL summaries only. Exclude profiles from persistence and logs. Restrict origins, batch size, rate and metrics access. Drift cannot measure accuracy without outcomes.
 
-## Planned HTTP contract
+## HTTP contract
 All application routes below use /api/v1 and JSON. A profile requires integer age 18–64, finite BMI 15.96–53.13, integer children 0–5, sex male/female, smoker yes/no and region northeast/northwest/southeast/southwest. Reject extra fields.
 
 | Method and path | Input | Success payload |
@@ -17,7 +17,7 @@ All application routes below use /api/v1 and JSON. A profile requires integer ag
 | POST /predict/batch | profiles array within configured limit | ordered predictions |
 | POST /explain | profile | base value, signed feature contributions in USD, prediction |
 | POST /compare | profile_a and profile_b | both predictions and B minus A |
-| GET /models | none | approved model metadata |
+| GET /models | none | loaded model metadata |
 | GET /metrics | none | offline scores and sample counts |
 | GET /model-card | none | intended use, methodology, subgroup evaluation and limits |
 | GET /drift | none | aggregate distribution comparisons and window |

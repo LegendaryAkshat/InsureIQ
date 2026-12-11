@@ -2,7 +2,7 @@
 
 Explainable Health Insurance Cost Prediction
 
-**Phase 3 delivers an offline model with calibrated intervals and explanations.** The API and web demo are planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
+**Phase 4 delivers the local FastAPI backend.** See the [API setup and verification guide](docs/api_reference.md) for PostgreSQL, SQLite and the 11 endpoints. The web demo is planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
 
 The [model card](docs/model_card.md) reports $2,629.69 test MAE and 181 of 201 observations inside the nominal 90% prediction intervals. Review [subgroup limitations](docs/subgroups.md) before interpreting these results.
 
@@ -54,9 +54,9 @@ To reproduce the training-only 30-trial search separately, run `uv run --locked 
 ## Verification
 
 ```powershell
-uv run --locked pytest -q --cov=ml --cov-report=term-missing
-uv run --locked ruff check ml tests
-uv run --locked mypy ml
+uv run --locked pytest -q --cov=ml --cov=backend.app --cov-report=term-missing
+uv run --locked ruff check ml backend tests
+uv run --locked mypy ml backend/app backend/smoke.py
 ```
 
 Tests use synthetic fixtures. Keep raw and derived records out of Git. See the [data card](data/README.md) for accepted fields and limitations.

@@ -4,7 +4,7 @@
 - [x] 1. Lock Python 3.12 dependencies. Validate real and malformed CSVs, track versions, report duplicates and prove deterministic disjoint 70/15/15 splits. Run automated checks and report before advancing.
 - [x] 2. Generate training EDA, compare seven regressors with fold-local preprocessing and report five-fold MAE, ablations and timing. See [Phase 2 results](docs/phase-2.md).
 - [x] 3. Tune with Optuna. Freeze selection before calibration and test evaluation. Measure interval coverage, widths, subgroup errors with and without sex, SHAP additivity and held-out scores. See the [model card](docs/model_card.md).
-- [ ] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests.
+- [x] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests. See [API verification](docs/api_reference.md).
 - [ ] 5. Exercise six Next.js pages, responsive themes, keyboard navigation, downloads and failures against the API.
 - [ ] 6. Verify MLflow lineage, integrity and promotion gates, aggregate telemetry and synthetic drift detection.
 - [ ] 7. Run coverage, CI, Docker smoke and end-to-end tests. Verify labelled precomputed Pages demo and approved cloud release with quotas.
