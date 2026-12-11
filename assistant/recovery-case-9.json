@@ -1,0 +1,16 @@
+{
+  "case": 9,
+  "model": "gemini-3.5-flash-lite",
+  "question": "Compare examples 2 and 1.",
+  "revision": "01faaa2",
+  "attempts": 1,
+  "started_utc": "2026-12-11T17:03:38.819636+00:00",
+  "verified": true,
+  "failure": null,
+  "result": {
+    "answer": "Example 2 is $9,843.19 and example 1 is $6,094.46. The second minus the first is -3,748.73 USD. This comparison cannot establish a causal effect.",
+    "source": "frontend/lib/examples.json",
+    "tool": "compare_scenarios"
+  },
+  "finished_utc": "2026-12-11T17:03:41.586087+00:00"
+}

@@ -11,4 +11,8 @@ This rerun covered the 16 live cases that failed in the [original evaluation](li
 
 The only unverified Flash-Lite result was case 9, “Compare examples 2 and 1.” The expected call preserves that order and returns a difference of −$3,748.73. The runner rejected the response without saving provider text or retrying it. The records do not establish which part of verification failed.
 
-The runs consumed 17 generation attempts against a combined ceiling of 20. The Flash-Lite results cover a selected set of previously failed questions. They do not establish its success rate across the complete benchmark or a controlled comparison between the models. The public assistant remains precomputed.
+## Case 9 follow-up
+
+After the prompt was revised to map the first and second written IDs to their corresponding arguments, Flash-Lite verified case 9 in one request. The tool returned −$3,748.73 for example 1 minus example 2. All 16 targeted cases now have a verified Flash-Lite result across the initial recovery run and the follow-up. The initial recovery run scored 15/16. [Follow-up record](recovery-case-9.json)
+
+The initial recovery runs consumed 17 generation attempts against a combined ceiling of 20. The Flash-Lite results cover a selected set of previously failed questions. They do not establish its success rate across the complete benchmark or a controlled comparison between the models. The public assistant remains precomputed.

@@ -80,7 +80,7 @@ The first synthetic example has an estimated charge of $6,094.46 and a predictio
 
 [Explore the assistant](https://legendaryakshat.github.io/InsureIQ-Demo/assistant/) or [run Gemini through Google ADK locally](assistant/README.md). Choose among 29 questions covering estimates, SHAP contributions, comparisons, model quality, intervals, limitations and simulated drift. The public page uses precomputed answers. Local Gemini verification checks a single tool call against the selected question and displays only evidence-backed results.
 
-The [offline benchmark](assistant/offline-results.json) passed 29 scripted ADK cases and 15 local refusals. In the [live Gemini 3.5 Flash evaluation](assistant/live-results.md), 13 of 29 requests passed end to end (44.8%). Six requests hit rate or quota limits, five returned HTTP 503 and five timed out. All 15 refusal checks passed locally. In the [recovery evaluation](assistant/recovery-results.md), Flash hit quota again. Flash-Lite verified 15 of the 16 previously unsuccessful cases. One ordered comparison remained unverified.
+The [offline benchmark](assistant/offline-results.json) passed 29 scripted ADK cases and 15 local refusals. In the [live Gemini 3.5 Flash evaluation](assistant/live-results.md), 13 of 29 requests passed end to end (44.8%). Six requests hit rate or quota limits, five returned HTTP 503 and five timed out. All 15 refusal checks passed locally. In the [recovery evaluation](assistant/recovery-results.md), Flash hit quota again. Flash-Lite verified 15 of the 16 previously unsuccessful cases. The remaining ordered comparison passed a separate live rerun after the prompt was clarified.
 
 ## API Documentation
 

@@ -13,7 +13,8 @@
 - [x] Implement the [ADK assistant](assistant/README.md) with synthetic examples and 44 offline evaluation cases.
 - [x] Complete the [live Gemini evaluation](assistant/live-results.md). Verified 13 of 29 live requests and 15 of 15 local refusals.
 - [x] Add bounded transient retries and quota cooldowns. The [recovery run](assistant/recovery-results.md) verified 15 of 16 previously unsuccessful cases with Flash-Lite.
-- [ ] Investigate Flash quota and the remaining unverified ordered comparison before relying on live verification.
+- [x] Verify the remaining ordered comparison with Flash-Lite after clarifying argument order.
+- [ ] Confirm original Flash availability after its quota resets.
 
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.
