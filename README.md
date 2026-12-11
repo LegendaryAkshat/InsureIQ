@@ -2,7 +2,7 @@
 
 Explainable Health Insurance Cost Prediction
 
-**Phase 1 delivers the offline dataset pipeline.** Model training, inference and the web demo are planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
+**Phase 2 covers training data exploration and model comparison.** Inference and the web demo are planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
 
 [Architecture and API contracts](ARCHITECTURE.md) · [Roadmap](IMPLEMENTATION_PLAN.md) · [Phase 1 report](docs/phase-1.md)
 
@@ -18,6 +18,23 @@ uv run --locked python -m ml.prepare
 ```
 
 The command prints the local output directory. Its manifest records the input SHA-256, seed, duplicate count and each output checksum. Run again to verify existing files. Use a separate output directory to investigate a mismatch. A custom invocation looks like `uv run python -m ml.prepare path/to/insurance.csv --seed 42 --output data/splits`.
+
+## Reproduce Phase 2
+
+Read the [Phase 2 findings](docs/phase-2.md) for the validation results and limitations.
+
+After preparation, run these commands from the same checkout with exactly one seed-42 split directory under data/splits.
+
+```powershell
+uv run --locked python -m ml.eda
+uv run --locked python -m ml.benchmark
+```
+
+Both commands verify the training checksum and row count. They regenerate the [exploration report](docs/exploration.md), [benchmark tables](docs/benchmark_report.md) and [numeric results](docs/benchmark.json). The benchmark fits 110 pipelines across 22 configurations. It does not export a serving model or read calibration or test files.
+
+The original inputs are age, sex, BMI, children, smoking status and region. Expanded pipelines add squared age and BMI, smoking interactions with age and BMI, age times BMI, a dependents indicator and two categorical bands. Age bands start at 30, 45 and 60 above the youngest group. BMI bands start at 18.5, 25 and 30 above the lowest group. Each lower boundary is inclusive.
+
+Every fit learns median imputation and scaling for numeric columns and most-frequent imputation and one-hot encoding for categories from its own training fold. Unknown categories map to zero indicators. The dummy baseline predicts the fold median. Compare configurations by mean validation MAE. Treat timing as local measurements and reserve held-out evaluation for Phase 3.
 
 ## Verification
 
