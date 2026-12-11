@@ -11,7 +11,8 @@
 - [ ] 7b. Approve cloud budget, project and quotas, then deploy and verify the authenticated service.
 - [x] 8. Publish [reproducible results](docs/results.md), [data](data/README.md) and [model](docs/model_card.md) cards, the [screenshot gallery](docs/screenshots/README.md) and [setup guide](README.md).
 - [x] Implement the [ADK assistant](assistant/README.md) with synthetic examples and 44 offline evaluation cases.
-- [ ] Measure live Gemini tool selection separately from offline replay and refusal checks.
+- [x] Complete the [live Gemini evaluation](assistant/live-results.md). Verified 13 of 29 live requests and 15 of 15 local refusals.
+- [ ] Reassess live reliability when service availability and quota permit. Five tools still lack a verified live result.
 
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.

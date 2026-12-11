@@ -80,7 +80,7 @@ The first synthetic example has an estimated charge of $6,094.46 and a predictio
 
 [Explore the assistant](https://legendaryakshat.github.io/InsureIQ-Demo/assistant/) or [run Gemini through Google ADK locally](assistant/README.md). Choose among 29 questions covering estimates, SHAP contributions, comparisons, model quality, intervals, limitations and simulated drift. The public page uses precomputed answers. Local Gemini verification checks a single tool call against the selected question and displays only evidence-backed results.
 
-The [offline benchmark](assistant/offline-results.json) passed 29 scripted ADK cases and 15 local refusals. Live Gemini selection accuracy remains unmeasured.
+The [offline benchmark](assistant/offline-results.json) passed 29 scripted ADK cases and 15 local refusals. In the [live Gemini 3.5 Flash evaluation](assistant/live-results.md), 13 of 29 requests passed end to end (44.8%). Six requests hit rate or quota limits, five returned HTTP 503 and five timed out. All 15 refusal checks passed locally. The failures leave five of eight tools without a completed live result.
 
 ## API Documentation
 
@@ -144,7 +144,7 @@ Small groups make error estimates unstable. The US sample cannot support predict
 
 ## Roadmap
 
-The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, cloud approval and live assistant evaluation. Future model selection needs a fresh independent evaluation set.
+The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, cloud approval and assistant reliability. Future model selection needs a fresh independent evaluation set.
 
 ## License
 
