@@ -53,9 +53,13 @@ def engineer(frame: pd.DataFrame, features: tuple[str, ...]) -> pd.DataFrame:
     return result
 
 
-def pipeline(model: object, features: tuple[str, ...] = ()) -> Pipeline:
+def pipeline(
+    model: object, features: tuple[str, ...] = (), *, include_sex: bool = True
+) -> Pipeline:
     numeric = [*NUMERIC, *(x for x in features if not x.endswith("_group"))]
     categorical = [*CATEGORICAL, *(x for x in features if x.endswith("_group"))]
+    if not include_sex:
+        categorical.remove("sex")
     transform = ColumnTransformer(
         [
             (
