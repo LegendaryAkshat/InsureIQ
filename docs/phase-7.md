@@ -4,7 +4,7 @@ The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) displays fou
 
 ## Verified results
 
-[Linux CI](https://github.com/LegendaryAkshat/Health-Insurance-Cost-Prediction/actions/runs/48794991029) passed 91 Python tests with 94% statement coverage across ML and API code, eight Chrome tests and a Compose smoke test. The coverage gate is 85%. PostgreSQL starts before Alembic, then the API and dashboard wait for readiness. The smoke test checks the homepage, browser origin, prediction and explanation against the evaluated bundle.
+[Linux CI](https://github.com/LegendaryAkshat/InsureIQ/actions/runs/48794991029) passed 91 Python tests with 94% statement coverage across ML and API code, eight Chrome tests and a Compose smoke test. The coverage gate is 85%. PostgreSQL starts before Alembic, then the API and dashboard wait for readiness. The smoke test checks the homepage, browser origin, prediction and explanation against the evaluated bundle.
 
 The Linux runner rebuilt the selected configuration from the checksum-verified dataset. Its synthetic estimate was $6,181.21. The reviewed Windows v1 bundle returned $6,094.46. The reason for the difference remains unverified. Treat the refit as disposable integration evidence. Never promote it as the reviewed release. Live browser checks use the corresponding offline evaluation and calibration files. The Pages and Cloud Run checks retain the original v1 amount.
 

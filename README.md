@@ -124,7 +124,7 @@ uv run --locked mypy ml backend/app backend/smoke.py deployment
 npm run check --prefix frontend
 ```
 
-Run `npm test --prefix frontend` with Chrome installed and the local model pin set. Use a separate disposable PostgreSQL database for the [migration tests](docs/api_reference.md). [CI runs](https://github.com/LegendaryAkshat/Health-Insurance-Cost-Prediction/actions/workflows/ci.yml) · [Recorded test results](docs/phase-7.md)
+Run `npm test --prefix frontend` with Chrome installed and the local model pin set. Use a separate disposable PostgreSQL database for the [migration tests](docs/api_reference.md). [CI runs](https://github.com/LegendaryAkshat/InsureIQ/actions/workflows/ci.yml) · [Recorded test results](docs/phase-7.md)
 
 ## Deployment
 
