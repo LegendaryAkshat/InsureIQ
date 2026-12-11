@@ -2,12 +2,16 @@ import hashlib
 
 import pandas as pd
 import pytest
+from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from backend.app.config import Settings
+from backend.app.main import create_app
 from ml.evaluate import evaluate, save
 from ml.prepare import prepare
 from ml.training_data import training_data
 from tests.test_benchmark import sample
+from tests.test_db import migrate
 
 
 @pytest.fixture(scope="session")
@@ -56,3 +60,16 @@ def profile():
         "smoker": "no",
         "region": "southwest",
     }
+
+
+@pytest.fixture
+def settings(bundle, tmp_path):
+    url = f"sqlite:///{tmp_path / 'api.db'}"
+    migrate(url)
+    return bundle.model_copy(update={"database_url": SecretStr(url), "batch_limit": 2})
+
+
+@pytest.fixture
+def client(settings):
+    with TestClient(create_app(settings)) as c:
+        yield c

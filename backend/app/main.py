@@ -30,7 +30,7 @@ from .db import Store
 from .predictor import Predictor
 from .schemas import Batch, Comparison, Explanation, Prediction, Profile, Scenarios
 
-log = logging.getLogger("insureiq")
+log = logging.getLogger("uvicorn.error.insureiq")
 
 
 def failure(request: Request, status: int) -> JSONResponse:
@@ -38,6 +38,7 @@ def failure(request: Request, status: int) -> JSONResponse:
         401: "Authentication required",
         404: "Route unavailable",
         405: "Method unavailable",
+        411: "A fixed Content-Length is required",
         413: "Payload too large",
         422: "Invalid request fields or batch size",
         429: "Request limit reached",
@@ -115,9 +116,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if key and clients[key] > config.requests_per_minute:
                 response: Response = failure(request, 429)
                 response.headers["Retry-After"] = str(60 - int(start % 60))
+            elif request.method == "POST" and (
+                "transfer-encoding" in request.headers
+                or not request.headers.get("content-length", "").isdecimal()
+            ):
+                response = failure(request, 411)
             elif (
                 request.method == "POST"
-                and int(request.headers.get("content-length", "0")) > 131072
+                and int(request.headers["content-length"]) > 131072
             ):
                 response = failure(request, 413)
             else:
