@@ -1,0 +1,165 @@
+{
+  "window": "Synthetic experiment \u00b7 age +10 capped at 64, every third record set to smoker",
+  "rows": 935,
+  "control": {
+    "age_psi": 0.0,
+    "age_ks": 0.0,
+    "bmi_psi": 0.0,
+    "bmi_ks": 0.0,
+    "children_psi": 0.0,
+    "children_ks": 0.0,
+    "sex_js": 0.0,
+    "smoker_js": 0.0,
+    "region_js": 0.0
+  },
+  "statistics": {
+    "age_psi": 1.5315922287043353,
+    "age_ks": 0.2802139037433155,
+    "bmi_psi": 0.0,
+    "bmi_ks": 0.0,
+    "children_psi": 0.0,
+    "children_ks": 0.0,
+    "sex_js": 0.0,
+    "smoker_js": 0.05710634467758796,
+    "region_js": 0.0
+  },
+  "reference": {
+    "age": [
+      202,
+      96,
+      88,
+      89,
+      88,
+      100,
+      101,
+      86,
+      85
+    ],
+    "bmi": [
+      13,
+      50,
+      111,
+      145,
+      118,
+      174,
+      141,
+      117,
+      66
+    ],
+    "children": [
+      406,
+      238,
+      154,
+      105,
+      19,
+      13
+    ],
+    "sex": [
+      467,
+      468
+    ],
+    "smoker": [
+      744,
+      191
+    ],
+    "region": [
+      220,
+      230,
+      260,
+      225
+    ]
+  },
+  "shifted": {
+    "age": [
+      0,
+      95,
+      107,
+      96,
+      88,
+      89,
+      88,
+      100,
+      272
+    ],
+    "bmi": [
+      13,
+      50,
+      111,
+      145,
+      118,
+      174,
+      141,
+      117,
+      66
+    ],
+    "children": [
+      406,
+      238,
+      154,
+      105,
+      19,
+      13
+    ],
+    "sex": [
+      467,
+      468
+    ],
+    "smoker": [
+      498,
+      437
+    ],
+    "region": [
+      220,
+      230,
+      260,
+      225
+    ]
+  },
+  "version": "v1",
+  "train_sha256": "08df504c595a2cf8e6bab5cdc01a55c8923cdd7c7ee050f332951d825c23d339",
+  "cuts": {
+    "age": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "bmi": [
+      18.5,
+      22,
+      25,
+      28,
+      30,
+      33,
+      36,
+      40
+    ],
+    "children": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "levels": {
+    "sex": [
+      "female",
+      "male"
+    ],
+    "smoker": [
+      "no",
+      "yes"
+    ],
+    "region": [
+      "northeast",
+      "northwest",
+      "southeast",
+      "southwest"
+    ]
+  }
+}
