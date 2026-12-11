@@ -22,6 +22,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+serving = [
+    "alembic", "fastapi", "joblib", "numpy", "pandas", "prometheus-client",
+    "psycopg[binary]", "pydantic-settings", "scikit-learn", "sqlalchemy",
+    "uvicorn", "xgboost",
+]
 dev = [
     "pytest>=8,<10",
     "pytest-cov>=6,<8",

@@ -1,0 +1,63 @@
+x-api: &api
+  build:
+    context: .
+    dockerfile: deployment/Dockerfile.backend
+  image: insureiq-api:local
+  environment:
+    INSUREIQ_DATABASE_URL: postgresql+psycopg://insureiq:${POSTGRES_PASSWORD:?Set a URL-safe password}@db:5432/insureiq
+    INSUREIQ_ARTIFACTS: /model
+    INSUREIQ_METADATA_SHA256: ${INSUREIQ_METADATA_SHA256:?Set the reviewed model digest}
+    INSUREIQ_ORIGINS: '["http://127.0.0.1:3107"]'
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: insureiq
+      POSTGRES_USER: insureiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a URL-safe password}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "insureiq", "-d", "insureiq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *api
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic","upgrade","head"]
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - type: bind
+        source: ${INSUREIQ_ARTIFACTS:-./artifacts/v1}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    ports: ["127.0.0.1:8107:8080"]
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/ready',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:3107:3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+volumes:
+  postgres:

@@ -1,3 +1,4 @@
+import { estimate } from "./expected";
 import { test, expect } from "@playwright/test";
 test("interactive analytics and feature comparison", async ({ page }) => {
   await page.goto("/analytics");
@@ -63,7 +64,7 @@ for (const width of [1440, 390])
       if (route === "/" || route === "/predict") {
         if (route === "/predict") {
           await page.getByText("Calculate estimate").click();
-          await expect(page.getByText("$6,094.46")).toBeVisible();
+          await expect(page.getByText(estimate)).toBeVisible();
         }
         await page.screenshot({
           path:
