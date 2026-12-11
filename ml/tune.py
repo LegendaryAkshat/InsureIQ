@@ -81,9 +81,15 @@ def search(data: TrainingData, trials: int = 30) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    from time import perf_counter
+
+    from ml.tracking import record_search
+
     optuna.logging.set_verbosity(optuna.logging.WARNING)
+    started = perf_counter()
     result = search(training_data())
     Path("docs/selection.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
+    print(record_search(Path("docs/selection.json"), perf_counter() - started))
     print(result["winner"], result["trials"][result["winner"]])

@@ -5,6 +5,7 @@ import json
 import subprocess
 from importlib.metadata import version
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import joblib
@@ -65,12 +66,14 @@ def evaluate(root: Path, selection_path: Path, output: Path) -> None:
     params = selected(train, choice)
     folder = root / f"v1-{train.dataset_sha256}-42"
     seen = set(train.frame.itertuples(index=False, name=None))
-    models = {
-        key: build(params, include_sex=key == "primary").fit(
+    models = {}
+    times = {}
+    for key in ("primary", "without_sex"):
+        start = perf_counter()
+        models[key] = build(params, include_sex=key == "primary").fit(
             train.frame.drop(columns="charges"), train.frame.charges
         )
-        for key in ("primary", "without_sex")
-    }
+        times[key] = perf_counter() - start
     cal = holdout(folder, "calibration.csv", seen)
     radii = {
         key: radius(
@@ -99,6 +102,7 @@ def evaluate(root: Path, selection_path: Path, output: Path) -> None:
         output / "metadata.json",
         {
             "version": output.name,
+            "fit_seconds": times["primary"],
             "dataset_sha256": train.dataset_sha256,
             "train_sha256": train.train_sha256,
             "selection_sha256": hashlib.sha256(frozen).hexdigest(),
@@ -133,4 +137,15 @@ def evaluate(root: Path, selection_path: Path, output: Path) -> None:
 
 
 if __name__ == "__main__":
-    evaluate(Path("data/splits"), Path("docs/selection.json"), Path("artifacts/v1"))
+    from ml.tracking import record_bundle
+
+    output = Path("artifacts/v1")
+    selection_path = Path("docs/selection.json")
+    evaluate(Path("data/splits"), selection_path, output)
+    print(
+        record_bundle(
+            output,
+            selection_path,
+            hashlib.sha256((output / "metadata.json").read_bytes()).hexdigest(),
+        )
+    )

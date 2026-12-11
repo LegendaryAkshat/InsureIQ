@@ -156,4 +156,7 @@ def benchmark(data: TrainingData, output: Path) -> None:
 
 
 if __name__ == "__main__":
+    from ml.tracking import record_benchmark
+
     benchmark(training_data(), Path("docs"))
+    record_benchmark(Path("docs/benchmark.json"), candidates())
