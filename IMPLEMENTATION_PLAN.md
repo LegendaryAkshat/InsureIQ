@@ -1,7 +1,7 @@
 # Delivery gates
 
 - [x] Inspect checkout, define architecture, API and risks.
-- [ ] 1. Lock Python 3.12 dependencies. Validate real and malformed CSVs, track versions, report duplicates and prove deterministic disjoint 70/15/15 splits. Run automated checks and report before advancing.
+- [x] 1. Lock Python 3.12 dependencies. Validate real and malformed CSVs, track versions, report duplicates and prove deterministic disjoint 70/15/15 splits. Run automated checks and report before advancing.
 - [ ] 2. Generate training EDA, compare seven regressors with fold-local preprocessing and report five-fold MAE, ablations and timing.
 - [ ] 3. Tune with Optuna. Freeze selection before calibration and test evaluation. Measure interval coverage, widths, subgroup errors with and without sex, SHAP additivity and held-out scores.
 - [ ] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests.
