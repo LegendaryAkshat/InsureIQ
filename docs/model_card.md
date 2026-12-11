@@ -30,6 +30,10 @@ Native TreeSHAP contributions sum encoded categories within each input and retai
 
 For a synthetic age-35 male profile with BMI 27.5, one dependent, no smoking and southwest region, the model estimated $6,094.46 against a $13,474.92 baseline. The smoking × BMI term contributed −$3,651.87. Download the [complete signed breakdown and aggregate evaluation](evaluation.json) under explanations.synthetic_example.
 
+## Release boundaries
+
+The [release summary](results.md) records the training and dataset hashes. A Linux refit produced $6,181.21 for the same example as the original Windows estimate of $6,094.46. The cause remains unresolved. Use the reviewed bundle for release checks. The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) contains fixed synthetic examples. Input drift alone cannot demonstrate a change in prediction accuracy. Require fresh labelled evaluation before replacing v1.
+
 ## Reproducibility and privacy
 
 The [README](../README.md) describes local reconstruction. The repository contains aggregate results and a synthetic example. Treat the local trained model as sensitive. Checksums detect changes against trusted metadata but cannot authenticate an untrusted joblib file. Load only artifacts built locally from trusted code.
