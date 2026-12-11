@@ -2,7 +2,9 @@
 
 Explainable Health Insurance Cost Prediction
 
-**Phase 2 covers training data exploration and model comparison.** Inference and the web demo are planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
+**Phase 3 delivers an offline model with calibrated intervals and explanations.** The API and web demo are planned. This educational project concerns US medical charges. It cannot provide insurance quotes, medical advice or eligibility decisions.
+
+The [model card](docs/model_card.md) reports $2,629.69 test MAE and 181 of 201 observations inside the nominal 90% prediction intervals. Review [subgroup limitations](docs/subgroups.md) before interpreting these results.
 
 [Architecture and API contracts](ARCHITECTURE.md) · [Roadmap](IMPLEMENTATION_PLAN.md) · [Phase 1 report](docs/phase-1.md)
 
@@ -35,6 +37,19 @@ Both commands verify the training checksum and row count. They regenerate the [e
 The original inputs are age, sex, BMI, children, smoking status and region. Expanded pipelines add squared age and BMI, smoking interactions with age and BMI, age times BMI, a dependents indicator and two categorical bands. Age bands start at 30, 45 and 60 above the youngest group. BMI bands start at 18.5, 25 and 30 above the lowest group. Each lower boundary is inclusive.
 
 Every fit learns median imputation and scaling for numeric columns and most-frequent imputation and one-hot encoding for categories from its own training fold. Unknown categories map to zero indicators. The dummy baseline predicts the fold median. Compare configurations by mean validation MAE. Treat timing as local measurements and reserve held-out evaluation for Phase 3.
+
+## Reproduce Phase 3
+
+After the initial data preparation, use the committed [frozen selection](docs/selection.json) to rebuild the local model and regenerate the reports.
+
+```powershell
+uv run --locked python -m ml.evaluate
+uv run --locked python -m ml.report
+```
+
+Evaluation writes the primary pipeline, calibration, schema, metrics, explanations and checksums under artifacts/v1. Reporting verifies the local bundle before loading it. Only use trusted local outputs. The reports include the current Git revision, so metadata can change between replays.
+
+To reproduce the training-only 30-trial search separately, run `uv run --locked python -m ml.tune` in a separate checkout with prepared data. It rewrites docs/selection.json. Compare against the frozen selection before replay. The test set has now been evaluated and must stay out of tuning.
 
 ## Verification
 
