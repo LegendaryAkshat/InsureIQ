@@ -47,3 +47,39 @@ def test_refuse_before_credentials(monkeypatch):
     assert asyncio.run(ask("Show my private claims", live=True))["answer"] == REFUSAL
     with pytest.raises(Unverified):
         asyncio.run(ask("Compare examples 1 and 2.", live=True))
+
+
+def test_gemini_sdk_request_is_bounded(monkeypatch):
+    from google.genai.models import AsyncModels
+
+    from insureiq_agent.tools import TOOLS
+
+    seen = []
+
+    async def intercept(self, *, model, contents, config, **kwargs):
+        seen.append(model)
+        assert contents[-1].parts[0].text == "Compare examples 1 and 2."
+        assert {
+            decl.name for tool in config.tools for decl in tool.function_declarations
+        } == set(TOOLS)
+        part = types.Part.from_function_call(
+            name="compare_scenarios", args={"first": "1", "second": "2"}
+        )
+        return types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(role="model", parts=[part]),
+                    finish_reason="STOP",
+                )
+            ]
+        )
+
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: None)
+    monkeypatch.setenv("GOOGLE_API_KEY", "offline-test")
+    monkeypatch.delenv("GOOGLE_GENAI_USE_VERTEXAI", raising=False)
+    monkeypatch.setenv("GOOGLE_GENAI_USE_ENTERPRISE", "false")
+    monkeypatch.delenv("INSUREIQ_GEMINI_MODEL", raising=False)
+    monkeypatch.setattr(AsyncModels, "generate_content", intercept)
+    result = asyncio.run(ask("compare examples 1 and 2", live=True))
+    assert seen == ["gemini-3.5-flash"]
+    assert "+3,748.73" in result["answer"]

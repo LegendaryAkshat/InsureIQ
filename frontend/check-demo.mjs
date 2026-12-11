@@ -69,7 +69,7 @@ try {
     if (name === "assistant/") {
       await page
         .getByRole("combobox", { name: "Topic" })
-        .selectOption("get_validation", {timeout:5000});
+        .selectOption("get_validation", { timeout: 5000 });
       await expect(page.getByText(/Tuned XGBoost trial/)).toBeVisible();
       await expect(page.getByText("Verify with Gemini")).toHaveCount(0);
     }
