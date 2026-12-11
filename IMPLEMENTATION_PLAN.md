@@ -9,7 +9,8 @@
 - [x] 6. Verify MLflow lineage, integrity and promotion gates, aggregate telemetry and synthetic drift detection. See [lifecycle verification](docs/phase-6.md).
 - [x] 7a. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). See [release evidence](docs/phase-7.md).
 - [ ] 7b. Approve cloud budget, project and quotas, then deploy and verify the authenticated service.
-- [ ] 8. Publish reproducible results, cards and screenshots. Optional ADK extension requires synthetic inputs and at least 30 grounded tool evaluations.
+- [x] 8. Publish [reproducible results](docs/results.md), [data](data/README.md) and [model](docs/model_card.md) cards, the [screenshot gallery](docs/screenshots/README.md) and [setup guide](README.md).
+- [ ] Optional extension. Evaluate an ADK assistant on synthetic inputs with at least 30 grounded tool evaluations.
 
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.
