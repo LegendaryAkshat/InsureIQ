@@ -14,7 +14,8 @@ export default defineConfig({
         process.platform === "win32"
           ? ".venv\\Scripts\\python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8105 --no-access-log --no-proxy-headers"
           : ".venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8105 --no-access-log --no-proxy-headers",
-      cwd: "..", env: { INSUREIQ_ORIGINS: JSON.stringify(["http://127.0.0.1:3105"]) },
+      cwd: "..",
+      env: { INSUREIQ_ORIGINS: JSON.stringify(["http://127.0.0.1:3105"]) },
       url: "http://127.0.0.1:8105/ready",
       timeout: 90000,
       reuseExistingServer: false,
