@@ -22,5 +22,6 @@ All application routes below use /api/v1 and JSON. A profile requires integer ag
 | GET /model-card | none | intended use, methodology, subgroup evaluation and limits |
 | GET /drift | none | aggregate distribution comparisons and window |
 | GET /activity | none | daily inference counts and total latency by route and status |
+| GET /telemetry | none | worker-local latency, aggregated input and prediction distributions, interval widths and drift |
 
 Unversioned GET /health reports process liveness, GET /ready requires verified artifacts and restricted GET /metrics exposes Prometheus text. Return 200 on success. Errors contain code, message and request_id without input values. Use 422 for invalid input, 429 for throttling and 503 for unavailable models.

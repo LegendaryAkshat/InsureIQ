@@ -2,7 +2,9 @@
 
 Explainable Health Insurance Cost Prediction
 
-**Phase 5 delivers six responsive Next.js pages backed by FastAPI.** Explore US medical charges with hypothetical profiles. The estimates cannot provide insurance quotes, medical advice or eligibility decisions.
+**Phase 6 adds local MLflow tracking, candidate verification and drift monitoring.** Explore US medical charges with hypothetical profiles. The estimates cannot provide insurance quotes, medical advice or eligibility decisions.
+
+[Run the lifecycle checks](docs/phase-6.md) · [Synthetic drift results](docs/drift.json)
 
 [Start the dashboard](docs/phase-5.md) · [Mobile prediction example](docs/screenshots/prediction-mobile.png) · [API reference](docs/api_reference.md)
 
