@@ -1,4 +1,5 @@
 import pytest
+
 from insureiq_agent.tools import EXAMPLES, TOOLS, compare_scenarios, get_prediction
 
 
