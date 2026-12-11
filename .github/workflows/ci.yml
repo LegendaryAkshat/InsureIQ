@@ -1,0 +1,71 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ephemeral
+          POSTGRES_DB: test_insureiq
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      INSUREIQ_TEST_DATABASE_URL: postgresql+psycopg://postgres:ephemeral@127.0.0.1:5432/test_insureiq
+      MLFLOW_DISABLE_TELEMETRY: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          python -m pip install uv==0.10.11
+          uv sync --locked --python 3.12
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          npm ci --prefix frontend
+      - name: Check formatting, lint and types
+        run: |
+          ruff check ml backend tests deployment
+          ruff format --check ml backend tests deployment
+          mypy ml backend/app backend/smoke.py deployment
+          npm run check --prefix frontend
+      - name: Python tests and coverage
+        run: pytest -q --cov=ml --cov=backend.app --cov-report=term --cov-report=xml --cov-fail-under=85
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+          retention-days: 7
+      - name: Verify dataset and reconstruct the frozen bundle
+        run: |
+          mkdir -p artifacts/ci
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 https://www.kaggle.com/api/v1/datasets/download/mirichoi0218/insurance -o artifacts/ci/insurance.zip
+          pin=$(python -m deployment.prepare_ci)
+          echo "INSUREIQ_METADATA_SHA256=$pin" >> "$GITHUB_ENV"
+          echo "INSUREIQ_ARTIFACTS=artifacts/ci/v1" >> "$GITHUB_ENV"
+      - name: Production frontend and browser tests
+        run: npm test --prefix frontend
