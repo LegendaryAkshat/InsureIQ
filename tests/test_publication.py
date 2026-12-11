@@ -10,7 +10,12 @@ def test_published_results_match_evaluation() -> None:
 
 def test_local_documentation_links_resolve() -> None:
     root = DOCS.parent
-    for page in [*root.glob("*.md"), *DOCS.rglob("*.md"), root / "data/README.md"]:
+    for page in [
+        *root.glob("*.md"),
+        *DOCS.rglob("*.md"),
+        root / "data/README.md",
+        root / "assistant/README.md",
+    ]:
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
             if link.startswith(("https://", "http://", "#")):
                 continue

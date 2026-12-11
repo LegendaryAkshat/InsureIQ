@@ -10,7 +10,8 @@
 - [x] 7a. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). See [release evidence](docs/phase-7.md).
 - [ ] 7b. Approve cloud budget, project and quotas, then deploy and verify the authenticated service.
 - [x] 8. Publish [reproducible results](docs/results.md), [data](data/README.md) and [model](docs/model_card.md) cards, the [screenshot gallery](docs/screenshots/README.md) and [setup guide](README.md).
-- [ ] Optional extension. Evaluate an ADK assistant on synthetic inputs with at least 30 grounded tool evaluations.
+- [x] Implement the [ADK assistant](assistant/README.md) with synthetic examples and 44 offline evaluation cases.
+- [ ] Measure live Gemini tool selection separately from offline replay and refusal checks.
 
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.

@@ -78,7 +78,9 @@ The first synthetic example has an estimated charge of $6,094.46 and a predictio
 
 ## Agentic AI Assistant
 
-The optional Google ADK assistant remains future work. Current explanations come directly from the fitted model. No agent evaluation results are claimed.
+[Explore the assistant](https://legendaryakshat.github.io/InsureIQ-Demo/assistant/) or [run Gemini through Google ADK locally](assistant/README.md). Choose among 29 questions covering estimates, SHAP contributions, comparisons, model quality, intervals, limitations and simulated drift. The public page uses precomputed answers. Local Gemini verification checks a single tool call against the selected question and displays only evidence-backed results.
+
+The [offline benchmark](assistant/offline-results.json) passed 29 scripted ADK cases and 15 local refusals. Live Gemini selection accuracy remains unmeasured.
 
 ## API Documentation
 
@@ -142,7 +144,7 @@ Small groups make error estimates unstable. The US sample cannot support predict
 
 ## Roadmap
 
-The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, cloud approval and the optional assistant. Future model selection needs a fresh independent evaluation set.
+The [delivery checklist](IMPLEMENTATION_PLAN.md) tracks completed milestones, cloud approval and live assistant evaluation. Future model selection needs a fresh independent evaluation set.
 
 ## License
 

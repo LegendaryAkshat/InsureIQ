@@ -8,6 +8,10 @@ A local CSV enters a strict schema check. Record its byte checksum, remove repea
 ## Serving boundary
 Offline evaluation exports the pipeline, schema, checksums and calibration. FastAPI verifies the pinned bundle once at startup. Next.js reads versioned aggregate reports at build time and calls the [HTTP API](docs/api_reference.md) for inference, readiness, activity and drift. SQLAlchemy and Alembic manage PostgreSQL or SQLite summaries only. Exclude profiles from persistence and logs. Restrict origins, batch size, rate and metrics access. Drift cannot measure accuracy without outcomes.
 
+## Explanation assistant
+
+The [local assistant](assistant/README.md) runs in its own locked Python environment. The public Next.js export reads a fixed catalog of synthetic answers. The optional loopback service accepts a catalog index and sends only the canonical question to Gemini. Google ADK checks the selected tool and arguments. Local evidence supplies the final answer. The service has no database dependency or write tools. The live verification control is disabled in the static build.
+
 ## HTTP contract
 All application routes below use /api/v1 and JSON. A profile requires integer age 18–64, finite BMI 15.96–53.13, integer children 0–5, sex male/female, smoker yes/no and region northeast/northwest/southeast/southwest. Reject extra fields.
 
