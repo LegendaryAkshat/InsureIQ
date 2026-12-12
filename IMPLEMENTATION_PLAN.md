@@ -18,5 +18,7 @@
 
 - [x] 9. Run XGBoost inference, intervals and feature contributions in the browser. See [parity checks](docs/phase-9.md).
 
+- [x] 10. Refresh the [seven-page dashboard](docs/screenshots/README.md) with compact navigation, responsive forms, metric explanations and accessible motion. Verify at 320, 390, 768 and 1440 pixels.
+
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.

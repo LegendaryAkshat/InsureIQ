@@ -4,9 +4,11 @@ These Chrome captures show the [public demo](https://legendaryakshat.github.io/I
 
 ## Overview
 
-Read the held-out metrics alongside the training data and model contributions.
+Select a metric to read its definition and evaluation context. Use the sidebar toggle to switch between full labels and compact icons. The moon and sun control switches between light and dark themes.
 
 ![Overview with performance metrics and charts](demo-overview.png)
+
+[Dark overview](overview-dark.png) · [Mobile overview](overview-mobile.png)
 
 ## Predict
 
