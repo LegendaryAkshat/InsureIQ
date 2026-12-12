@@ -74,6 +74,7 @@ jobs:
           ruff format --check ml backend tests deployment
           mypy ml backend/app backend/smoke.py deployment
           npm run check --prefix frontend
+          node --test frontend/inference.test.mjs
       - name: Python tests and coverage
         run: pytest -q --cov=ml --cov=backend.app --cov-report=term --cov-report=xml --cov-fail-under=85
       - uses: actions/upload-artifact@v4
