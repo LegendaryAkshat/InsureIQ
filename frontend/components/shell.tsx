@@ -134,11 +134,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             className={"status " + (error ? "offline" : "")}
             onClick={refresh}
             disabled={demo}
-            title={demo ? "Fixed examples only" : "Refresh API status"}
+            title={
+              demo
+                ? "Predict and Compare run on this device"
+                : "Refresh API status"
+            }
           >
             <i />
             {demo
-              ? "Precomputed demo"
+              ? "Browser model"
               : error
                 ? "API offline"
                 : data

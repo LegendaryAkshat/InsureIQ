@@ -32,7 +32,7 @@ export default function Monitoring() {
       <>
         <Title
           title="Monitoring"
-          description="This precomputed demo shows a simulated distribution shift. Live request history and telemetry are unavailable."
+          description="This simulation shows how a change in the input distribution affects drift scores."
         />
         <Simulation />
       </>

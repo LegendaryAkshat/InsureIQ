@@ -128,6 +128,7 @@ export function explain(model, profile) {
     amount = f32(amount + output.prediction);
     baseline += output.baseline;
   }
+  /** @type {Record<string, number>} */
   const contributions = {};
   model.features.forEach((name, i) => {
     const [kind, feature] = name.split("__");

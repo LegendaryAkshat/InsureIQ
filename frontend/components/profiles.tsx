@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { ArrowRight, Calculator, RotateCcw } from "lucide-react";
-import examples from "@/lib/examples.json";
+import model from "@/lib/browser-model.json";
+import { explain } from "@/lib/inference.mjs";
 import { demo, api, usd } from "@/lib/api";
 import { Button } from "./ui/button";
 import { Title, Notice, DownloadReport } from "./common";
@@ -36,35 +37,6 @@ const choices = [
   ["region", "US region", ["southwest", "southeast", "northwest", "northeast"]],
 ] as const;
 function Fields({ id, title }: { id: string; title: string }) {
-  if (demo)
-    return (
-      <fieldset className="card min-w-0">
-        <legend className="sr-only">{title}</legend>
-        <h2>{title}</h2>
-        <label>
-          Fixed example
-          <select
-            className="w-full"
-            name={id + "example"}
-            defaultValue={id === "b" ? 1 : 0}
-          >
-            {examples.map(({ profile: p }, i) => (
-              <option key={i} value={i}>
-                {i + 1} · Age {p.age} · BMI {p.bmi}
-              </option>
-            ))}
-          </select>
-        </label>
-        <ol className="sub mt-4">
-          {examples.map(({ profile: p }, i) => (
-            <li key={i}>
-              {i + 1}. Age {p.age}, {p.sex}, BMI {p.bmi}, {p.children}{" "}
-              dependents, smoker {p.smoker}, {p.region}
-            </li>
-          ))}
-        </ol>
-      </fieldset>
-    );
   return (
     <fieldset className="card">
       <legend className="sr-only">{title}</legend>
@@ -125,7 +97,9 @@ function EstimateCard({ value, label }: { value: Estimate; label: string }) {
       </div>
       <p className="sub">
         {value.model.name} · {value.model.version} ·{" "}
-        {demo ? "Precomputed" : value.inference_time_ms?.toFixed(1) + " ms"}
+        {demo
+          ? "Calculated in your browser"
+          : value.inference_time_ms?.toFixed(1) + " ms"}
       </p>
       {value.warnings.map((w) => (
         <p key={w}>{w}</p>
@@ -153,25 +127,21 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
       ]);
     }
     reset();
-    if (demo) {
-      const first = examples[Number(data.get("aexample"))].result;
-      const a = first.prediction;
-      const b = examples[Number(data.get("bexample"))].result.prediction;
-      set(
-        compare
-          ? {
-              a,
-              b,
-              difference_usd:
-                Math.round((b.estimated_charges - a.estimated_charges) * 100) /
-                100,
-            }
-          : first,
-      );
-      return;
-    }
     busy(true);
     try {
+      if (demo) {
+        const first: Explanation = explain(model, read("a"));
+        if (!compare) {
+          set(first);
+          return;
+        }
+        const a = first.prediction;
+        const b = explain(model, read("b")).prediction;
+        const cents = (value: Estimate) =>
+          Math.round(value.estimated_charges * 100);
+        set({ a, b, difference_usd: (cents(b) - cents(a)) / 100 });
+        return;
+      }
       set(
         compare
           ? await api<Comparison>("/api/v1/compare", {
@@ -193,7 +163,7 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
         title={compare ? "Compare scenarios" : "Predict medical charges"}
         description={
           demo
-            ? "Precomputed estimates for four synthetic profiles. No live inference or personal data entry."
+            ? "Enter hypothetical values. Your browser calculates the estimate locally and keeps your inputs on this device."
             : compare
               ? "Change a hypothetical profile to see how estimated annual charges differ."
               : "Use a hypothetical profile to estimate annual medical charges in USD."
@@ -202,7 +172,7 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
         {result && (
           <DownloadReport
             name={compare ? "comparison" : "prediction"}
-            data={demo ? { precomputed: true, ...result } : result}
+            data={demo ? { inference: "browser", ...result } : result}
           />
         )}
       </Title>
@@ -243,9 +213,7 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
                 ? "Calculating…"
                 : compare
                   ? "Compare scenarios"
-                  : demo
-                    ? "Show estimate"
-                    : "Calculate estimate"}
+                  : "Calculate estimate"}
               <ArrowRight size={17} />
             </Button>
             <Button type="reset" variant="outline">

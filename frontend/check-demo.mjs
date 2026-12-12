@@ -55,12 +55,24 @@ try {
     ).toBeLessThanOrEqual(width);
     if (name === "predict/") {
       await page
-        .getByText("Show estimate", { exact: true })
+        .getByText("Calculate estimate", { exact: true })
         .click({ timeout: 5000 });
       await expect(page.getByText("$6,094.46")).toBeVisible();
+      if (!gallery) {
+        await page.getByLabel("Age (years)").fill("51");
+        await expect(page.getByText("$6,094.46")).toHaveCount(0);
+        await page.getByLabel("BMI").fill("29.85");
+        await page.getByLabel("Smoking status").selectOption("yes");
+        await page.getByText("Calculate estimate").click();
+        await expect(page.locator(".price")).toHaveText("$27,008.04");
+        await page.getByText("Show all contributions").click();
+        await expect(page.getByText("Show top five")).toBeVisible();
+        await page.getByText("Reset").click();
+        await expect(page.getByLabel("Age (years)")).toHaveValue("35");
+      }
     }
     if (name === "compare/") {
-      if (!gallery) await page.locator("select").last().selectOption("0");
+      if (!gallery) await page.getByLabel("Age (years)").last().fill("35");
       await page.getByRole("button", { name: "Compare scenarios" }).click();
       await expect(
         page.getByText(gallery ? /B . A / : /B . A . \$0.00/),

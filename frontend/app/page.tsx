@@ -26,7 +26,7 @@ export default function Home() {
           <div className="eyebrow">
             <BrainCircuit size={17} />
             {demo
-              ? "PRECOMPUTED DEMO · NO LIVE INFERENCE"
+              ? "XGBOOST · RUNS IN YOUR BROWSER"
               : "EXPLAINABLE MACHINE LEARNING"}
           </div>
           <h1>Medical cost insights</h1>
@@ -37,7 +37,7 @@ export default function Home() {
           <div className="actions">
             <Button asChild>
               <Link href="/predict">
-                {demo ? "Explore examples" : "New prediction"}{" "}
+                {demo ? "Try a prediction" : "New prediction"}{" "}
                 <ArrowRight size={17} />
               </Link>
             </Button>
