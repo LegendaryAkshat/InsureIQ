@@ -1,8 +1,8 @@
 @import "tailwindcss";
 :root {
-  --bg: #f5f7fa;
+  --bg: #f3f6f9;
   --panel: white;
-  --ink: #152437;
+  --ink: #10273d;
   --muted: #5b6b80;
   --line: #e2e8ef;
   --accent: #08796e;
@@ -55,12 +55,19 @@ button:disabled {
   top: 0;
 }
 .shell {
-  --side: 226px;
+  --side: 232px;
+  --rail: #0b2037;
 }
 aside,
 dialog {
   width: var(--side);
-  background: var(--panel);
+  background: linear-gradient(165deg, #112e47, var(--rail) 52%, #081c31);
+  --muted: #b6c7d7;
+  --ink: #f2f8ff;
+  --track: #1b3852;
+  --line: #294159;
+  --accent: #70ebd1;
+  --soft: #163e4b;
   border-right: 1px solid var(--line);
   height: 100dvh;
   max-height: 100dvh;
@@ -105,8 +112,8 @@ dialog::backdrop {
   border-radius: 10px;
 }
 .brand span:first-child {
-  background: #088678;
-  color: white;
+  background: #53e5c3;
+  color: #0b3141;
   margin-right: 10px;
 }
 .iq {
@@ -120,7 +127,7 @@ dialog::backdrop {
   text-transform: uppercase;
 }
 .navLabel {
-  margin: 29px 14px 12px;
+  margin: 28px 14px 12px;
   color: var(--muted);
 }
 nav a,
@@ -142,13 +149,13 @@ nav a:hover,
   color: var(--ink);
 }
 nav a[aria-current] {
-  color: var(--accent);
-  background: var(--soft);
+  color: #082f38;
+  background: #6de6ca;
   font-weight: 650;
 }
 .sideFoot {
   margin-top: auto;
-  padding-top: 40px;
+  padding-top: 28px;
 }
 .model {
   border-top: 1px solid var(--line);
@@ -166,14 +173,47 @@ small {
 .workspace {
   margin-left: var(--side);
 }
-.collapsed aside,
 .mobile {
   display: none !important;
 }
-.collapsed .workspace {
-  margin-left: 0;
+@media (min-width: 961px) {
+  .shell.collapsed {
+    --side: 80px;
+  }
+  .collapsed aside {
+    padding: 0 12px;
+  }
+  .collapsed .brand {
+    font-size: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .collapsed .brand span:first-child {
+    margin: 0;
+  }
+  .collapsed .navLabel,
+  .collapsed .model,
+  .collapsed nav a span,
+  .collapsed .sideFoot a span,
+  .collapsed .sideFoot .ml-auto {
+    display: none;
+  }
+  .collapsed nav a,
+  .collapsed .sideFoot a {
+    justify-content: center;
+    padding: 14px 0;
+  }
+  .collapsed nav {
+    margin-top: 24px;
+  }
+  .collapsed .sideFoot {
+    padding-bottom: 18px;
+  }
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
   height: 65px;
@@ -227,6 +267,7 @@ header {
 }
 main {
   padding: 30px 3.5%;
+  scroll-margin-top: 75px;
   max-width: 1520px;
   margin: auto;
 }
@@ -361,7 +402,9 @@ h2 {
   background: var(--panel);
   border-radius: 14px;
   border: 1px solid var(--line);
-  box-shadow: 0 2px 4px #152b4304;
+  box-shadow:
+    0 4px 14px #102d4805,
+    0 1px 3px #102d4805;
   padding: 22px;
   min-width: 0;
 }
@@ -760,5 +803,108 @@ th {
   .fields input,
   .fields select {
     font-size: 16px;
+  }
+}
+
+.brand {
+  border-bottom: 1px solid var(--line);
+}
+.navLabel {
+  color: #92aabe;
+}
+nav a,
+.sideFoot a {
+  min-height: 46px;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.sideFoot a {
+  font-size: 13px;
+}
+.status:disabled {
+  cursor: default;
+}
+.crumb {
+  align-items: center;
+}
+header .icon {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  width: 38px;
+  height: 38px;
+}
+header .icon:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.title h1 {
+  font-weight: 720;
+}
+.title p {
+  max-width: 65ch;
+}
+.card:not(.hero) .eyebrow {
+  color: var(--accent);
+}
+.fields label,
+.card label {
+  min-width: 0;
+}
+select,
+input {
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+select:hover,
+input:hover {
+  border-color: var(--accent);
+}
+select:focus,
+input:focus {
+  box-shadow: 0 0 0 4px var(--soft);
+  border-color: var(--accent);
+}
+tbody tr:hover {
+  background: var(--soft);
+}
+.scroll {
+  border-radius: 10px;
+}
+th {
+  background: var(--bg);
+}
+@media (max-width: 720px) {
+  .status {
+    font-size: 11px;
+    gap: 6px;
+  }
+  header {
+    gap: 10px;
+  }
+  .primary,
+  .outlineButton,
+  select,
+  input {
+    min-height: 44px;
+  }
+  .card label select {
+    font-size: 16px;
+  }
+  .title {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card {
+    border-radius: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

@@ -16,6 +16,8 @@ import {
   Moon,
   PanelLeft,
   ShieldPlus,
+  CodeXml,
+  ChevronRight,
   Sun,
   X,
 } from "lucide-react";
@@ -37,6 +39,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const { data, error, refresh } = useRead<{ version: string }>("/ready");
   useEffect(() => {
     theme(document.documentElement.dataset.theme === "dark");
+    if (demo) return;
     const id = setInterval(refresh, 60000);
     return () => clearInterval(id);
   }, [refresh]);
@@ -47,12 +50,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }, [path]);
   const sidebar = (
     <>
-      <div className="brand">
+      <Link href="/" className="brand" aria-label="InsureIQ home">
         <span>
           <ShieldPlus size={24} />
         </span>
         Insure<span className="iq">IQ</span>
-      </div>
+      </Link>
       <nav aria-label="Main">
         {routes.map(([href, name, Icon], i) => (
           <div key={href}>
@@ -64,22 +67,37 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <Link
               href={href}
               onClick={() => drawer.current?.close()}
+              aria-label={name}
+              title={name}
               aria-current={path === href ? "page" : undefined}
             >
               <Icon size={19} />
-              {name}
+              <span>{name}</span>
             </Link>
           </div>
         ))}
       </nav>
       <div className="sideFoot">
         <a
+          aria-label="GitHub repository"
+          title="GitHub repository"
+          href="https://github.com/LegendaryAkshat/InsureIQ"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <CodeXml size={18} />
+          <span>GitHub</span>
+          <ArrowUpRight size={15} className="ml-auto" />
+        </a>
+        <a
+          aria-label={demo ? "Model card" : "API docs"}
+          title={demo ? "Model card" : "API docs"}
           href={demo ? cardPath : base + "/docs"}
           target="_blank"
           rel="noreferrer"
         >
           <BookOpen size={18} />
-          {demo ? "Model card" : "API docs"}
+          <span>{demo ? "Model card" : "API docs"}</span>
           <ArrowUpRight size={15} className="ml-auto" />
         </a>
         <div className="model">
@@ -115,6 +133,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <button
             className="icon desktop"
             aria-label="Toggle sidebar"
+            aria-expanded={!collapsed}
             onClick={() => toggle(!collapsed)}
           >
             <PanelLeft size={18} />
@@ -127,7 +146,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <Menu size={22} />
           </button>
           <span className="crumb">
-            Workspace <span>/</span>
+            InsureIQ <ChevronRight size={14} />
           </span>
           <strong>{routes.find((r) => r[0] === path)?.[1]}</strong>
           <button
@@ -142,7 +161,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           >
             <i />
             {demo
-              ? "Browser model"
+              ? "On-device model"
               : error
                 ? "API offline"
                 : data
