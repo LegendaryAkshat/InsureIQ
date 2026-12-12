@@ -55,7 +55,11 @@ export function Charges({ full = false }: { full?: boolean }) {
           </button>
         ))}
       </div>
-      <div style={{ height: full ? 320 : 236 }}>
+      <div
+        className="chartPlot"
+        key={group}
+        style={{ height: full ? 320 : 236 }}
+      >
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <ComposedChart
             data={training[group]}

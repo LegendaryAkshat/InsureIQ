@@ -82,7 +82,7 @@ function EstimateCard({ value, label }: { value: Estimate; label: string }) {
       <h2>{label}</h2>
       <div className="price">{usd(value.estimated_charges, 2)}</div>
       <p>{nominal_coverage * 100}% prediction interval</p>
-      <div className="range">
+      <div className="range" aria-hidden="true">
         <i
           style={{
             left:
@@ -92,8 +92,14 @@ function EstimateCard({ value, label }: { value: Estimate; label: string }) {
         />
       </div>
       <div className="row">
-        <strong>{usd(lower, 2)}</strong>
-        <strong>{usd(upper, 2)}</strong>
+        <span>
+          <small>Lower bound</small>
+          <strong>{usd(lower, 2)}</strong>
+        </span>
+        <span className="text-right">
+          <small>Upper bound</small>
+          <strong>{usd(upper, 2)}</strong>
+        </span>
       </div>
       <p className="sub">
         {value.model.name} · {value.model.version} ·{" "}

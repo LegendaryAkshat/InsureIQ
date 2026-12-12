@@ -25,9 +25,7 @@ export default function Home() {
         <div className="heroText">
           <div className="eyebrow">
             <BrainCircuit size={17} />
-            {demo
-              ? "XGBOOST · RUNS IN YOUR BROWSER"
-              : "EXPLAINABLE MACHINE LEARNING"}
+            {demo ? "XGBOOST · V1" : "EXPLAINABLE MACHINE LEARNING"}
           </div>
           <h1>Medical cost insights</h1>
           <p>
@@ -57,6 +55,12 @@ export default function Home() {
         </Link>
       </div>
       <Stats
+        explanations={[
+          "R² measures how much variation in test charges the model explains. A score of 1 means a perfect fit.",
+          "The average absolute difference between estimated and observed charges on the test set, in US dollars.",
+          "181 of 201 observed charges fell within the model’s 90% prediction intervals. Coverage varies across groups.",
+          "These 201 records were reserved for testing. Training used 935 other records and calibration used 201.",
+        ]}
         items={[
           [
             "R² score",
@@ -79,7 +83,7 @@ export default function Home() {
           [
             "Test sample",
             String(m.n),
-            "Independent records",
+            "Held-out records",
             <Database key="d" />,
           ],
         ]}

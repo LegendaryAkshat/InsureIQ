@@ -1,5 +1,6 @@
 "use client";
-import { Download } from "lucide-react";
+import { useState } from "react";
+import { Download, Info, X } from "lucide-react";
 import { Button } from "./ui/button";
 export function Title({
   title,
@@ -50,22 +51,60 @@ export function DownloadReport({
 }
 export function Stats({
   items,
+  explanations,
 }: {
+  explanations?: string[];
   items: [string, string, string, React.ReactNode][];
 }) {
+  const [active, select] = useState<number | null>(null);
   return (
-    <div className="stats">
-      {items.map(([name, value, note, icon]) => (
-        <div className="card stat" key={name}>
-          <div className="statName">
-            <span>{icon}</span>
-            {name}
+    <>
+      <div className="stats">
+        {items.map(([name, value, note, icon], index) => (
+          <div className="card stat" key={name}>
+            {explanations && (
+              <button
+                type="button"
+                className="statInfo"
+                aria-label={"Explain " + name}
+                aria-expanded={active === index}
+                aria-controls="metric-detail"
+                onClick={() => select(active === index ? null : index)}
+              >
+                <Info size={15} />
+              </button>
+            )}
+            <div className="statName">
+              <span>{icon}</span>
+              {name}
+            </div>
+            <strong>{value}</strong>
+            <small>{note}</small>
           </div>
-          <strong>{value}</strong>
-          <small>{note}</small>
+        ))}
+      </div>
+      {explanations && (
+        <div
+          id="metric-detail"
+          hidden={active === null}
+          className="metricDetail"
+        >
+          {active !== null && (
+            <>
+              <strong>{items[active][0]}</strong>
+              <p>{explanations[active]}</p>
+              <button
+                className="icon"
+                aria-label="Close explanation"
+                onClick={() => select(null)}
+              >
+                <X size={17} />
+              </button>
+            </>
+          )}
         </div>
-      ))}
-    </div>
+      )}
+    </>
   );
 }
 export function Notice({

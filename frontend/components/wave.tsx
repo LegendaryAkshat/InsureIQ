@@ -1,68 +1,109 @@
 export default function Wave() {
-  function point(i: number, j: number) {
-    const x = i * 7;
-    const y =
-      145 +
-      j * 1.85 +
-      Math.sin(i * 0.085 + j * 0.038) * 18 -
-      (112 - j * 0.74) * Math.exp(-(((i - 63 - j * 0.48) / 17) ** 2)) -
-      47 * Math.exp(-(((i - 34 + j * 0.3) / 11) ** 2));
-    return [x, Math.round(y * 10) / 10];
-  }
+  const shield =
+    "M0 -91 C29 -72 58 -70 82 -66 V-6 C82 49 47 81 0 102 C-47 81 -82 49 -82 -6 V-66 C-58 -70 -29 -72 0 -91Z";
   return (
     <svg
-      aria-hidden="true"
       className="wave"
-      viewBox="0 0 700 260"
-      preserveAspectRatio="none"
+      aria-hidden="true"
+      viewBox="0 0 560 270"
+      preserveAspectRatio="xMidYMid slice"
     >
       <defs>
-        <linearGradient id="sea">
-          <stop stopColor="#0f3450" stopOpacity="0" />
-          <stop offset=".34" stopColor="#27dacc" />
-          <stop offset=".66" stopColor="#69fce2" />
-          <stop offset="1" stopColor="#829ffc" />
+        <linearGradient id="glass" x1="0" y1="0" x2=".94" y2=".96">
+          <stop stopColor="#bdfff3" />
+          <stop offset=".32" stopColor="#45d7c3" />
+          <stop offset=".73" stopColor="#0a9b95" />
+          <stop offset="1" stopColor="#086b81" />
         </linearGradient>
-        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r=".9" fill="#88e9fd" opacity=".27" />
+        <linearGradient id="edge" x2="1" y2=".3">
+          <stop stopColor="#f0fffd" />
+          <stop offset="1" stopColor="#69ebd6" />
+        </linearGradient>
+        <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#218f9a" opacity=".24" />
         </pattern>
+        <filter id="blur" x="-60%" y="-200%" width="220%" height="500%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
       </defs>
-      <rect width="700" height="260" fill="url(#dots)" />
-      {Array.from({ length: 54 }, (_, j) => (
-        <polyline
-          key={j}
-          points={Array.from({ length: 101 }, (_, i) =>
-            point(i, j).join(","),
-          ).join(" ")}
-          fill="none"
-          stroke="url(#sea)"
-          strokeWidth={j % 6 === 0 ? 1.45 : 0.8}
-          opacity={0.92 - j / 90}
+      <rect width="560" height="270" fill="url(#dots)" />
+      <g transform="translate(322 131)">
+        {[126, 154, 188, 228].map((r) => (
+          <circle
+            key={r}
+            r={r}
+            fill="none"
+            stroke="#299d9c"
+            strokeOpacity=".22"
+          />
+        ))}
+        <ellipse
+          cy="108"
+          rx="75"
+          ry="7"
+          fill="#007473"
+          opacity=".27"
+          filter="url(#blur)"
         />
-      ))}
-      {[
-        [42, 14],
-        [62, 1],
-        [78, 14],
-        [88, 28],
-        [56, 32],
-        [29, 35],
-      ].map(([i, j]) => {
-        const [x, y] = point(i, j);
-        return (
-          <g key={i}>
-            <circle cx={x} cy={y} r="12" fill="#66ffdf" opacity=".14" />
-            <circle
-              cx={x}
-              cy={y}
-              r="4"
-              fill="#bdfff5"
-              stroke="#23e9c5"
-              strokeWidth="2"
+        <g transform="rotate(9) skewY(-5)">
+          <path
+            d={shield}
+            transform="translate(14 4)"
+            fill="#007c86"
+            opacity=".75"
+          />
+          <path
+            d={shield}
+            transform="translate(7 2)"
+            fill="#18c6b5"
+            stroke="#7ffde0"
+            strokeWidth="2"
+          />
+          <path
+            d={shield}
+            fill="url(#glass)"
+            stroke="url(#edge)"
+            strokeWidth="4"
+          />
+          <path
+            d={shield}
+            transform="scale(.86)"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="1.4"
+            opacity=".6"
+          />
+          <path
+            d="M0 -86 Q38 -65 79 -64 L79 -38 Q25 -12 -75 20 Q-80 -4 -79 -64 Q-35 -66 0 -86Z"
+            fill="white"
+            opacity=".15"
+          />
+          <path
+            d="M-46 0H-25L-11 -32L7 30L23 -6H45"
+            stroke="white"
+            strokeWidth="10"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+        {[
+          [-141, -50],
+          [123, 51],
+          [-106, 73],
+          [145, -92],
+        ].map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <circle r={i % 2 ? 16 : 11} fill="#f1fffc" opacity=".87" />
+            <path
+              d="M-5 0H5M0 -5V5"
+              stroke="#0c9b8b"
+              strokeWidth="3"
+              strokeLinecap="round"
             />
           </g>
-        );
-      })}
+        ))}
+      </g>
     </svg>
   );
 }

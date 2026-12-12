@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 const local = !process.env.DEMO_URL;
 const root = process.env.DEMO_URL || "http://localhost/InsureIQ-Demo/";
 const gallery = process.argv.includes("--screenshots");
-const width = gallery ? 1440 : 390;
+const width = Number(process.env.CHECK_WIDTH) || (gallery ? 1440 : 390);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
@@ -53,6 +53,44 @@ try {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    if (!name) {
+      await expect(page.locator(".recharts-area-curve").first()).toBeVisible();
+      const metric = page.getByRole("button", {
+        name: "Explain Interval coverage",
+      });
+      await metric.click({ timeout: 5000 });
+      await expect(page.getByText(/181 of 201 observed/)).toBeVisible();
+      await page.getByRole("button", { name: "Close explanation" }).click();
+      if (width > 960) {
+        const toggle = page.getByRole("button", { name: "Toggle sidebar" });
+        await toggle.click();
+        await expect(page.locator("aside")).toHaveCSS("width", "80px");
+        await expect(
+          page.getByRole("link", { name: "Predict", exact: true }),
+        ).toBeVisible();
+        await toggle.click();
+      } else {
+        await page.getByRole("button", { name: "Open navigation" }).click();
+        await expect(
+          page
+            .getByRole("dialog")
+            .getByRole("link", { name: "GitHub repository" }),
+        ).toBeVisible();
+        await page.keyboard.press("Escape");
+        await page
+          .locator("header .mobile")
+          .evaluate((button) => button.blur());
+      }
+    }
+    if (!name && process.env.CHECK_WIDTH) {
+      await page.getByRole("button", { name: "Dark mode" }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      await page.screenshot({
+        path: "../artifacts/p10-" + width + "-dark.png",
+        fullPage: true,
+      });
+      await page.getByRole("button", { name: "Light mode" }).click();
+    }
     if (name === "predict/") {
       await page
         .getByText("Calculate estimate", { exact: true })
@@ -84,6 +122,22 @@ try {
         .selectOption("get_validation", { timeout: 5000 });
       await expect(page.getByText(/Tuned XGBoost trial/)).toBeVisible();
       await expect(page.getByText("Verify with Gemini")).toHaveCount(0);
+    }
+    if (process.env.CHECK_WIDTH || gallery) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
+    if (process.env.CHECK_WIDTH) {
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(550);
+      await page.screenshot({
+        path:
+          "../artifacts/p10-" +
+          width +
+          "-" +
+          (name.replace("/", "") || "home") +
+          ".png",
+        fullPage: true,
+      });
     }
     if (gallery) {
       await page.evaluate(() => document.fonts.ready);
