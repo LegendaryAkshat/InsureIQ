@@ -7,7 +7,7 @@
 - [x] 4. Verify FastAPI contracts, privacy, limits, readiness and PostgreSQL migrations with integration tests. See [API verification](docs/api_reference.md).
 - [x] 5. Exercise six Next.js pages, responsive themes, keyboard navigation, downloads and failures against the API. See [dashboard verification](docs/phase-5.md).
 - [x] 6. Verify MLflow lineage, integrity and promotion gates, aggregate telemetry and synthetic drift detection. See [lifecycle verification](docs/phase-6.md).
-- [x] 7. Verify coverage, browser tests, Docker Compose and the [precomputed Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). GitHub Pages is the zero-cost public deployment. See [release evidence](docs/phase-7.md).
+- [x] 7. Verify coverage, browser tests, Docker Compose and the [Pages demo](https://legendaryakshat.github.io/InsureIQ-Demo/). GitHub Pages is the zero-cost public deployment. See [release evidence](docs/phase-7.md).
 - Optional cloud deployment. Cloud Run, Vercel and managed PostgreSQL were deferred under the zero-cost hosting decision.
 - [x] 8. Publish [reproducible results](docs/results.md), [data](data/README.md) and [model](docs/model_card.md) cards, the [screenshot gallery](docs/screenshots/README.md) and [setup guide](README.md).
 - [x] Implement the [ADK assistant](assistant/README.md) with synthetic examples and 44 offline evaluation cases.
@@ -15,6 +15,8 @@
 - [x] Add bounded transient retries and quota cooldowns. The [recovery run](assistant/recovery-results.md) verified 15 of 16 previously unsuccessful cases with Flash-Lite.
 - [x] Verify the remaining ordered comparison with Flash-Lite after clarifying argument order.
 - [ ] Confirm original Flash availability after its quota resets.
+
+- [x] 9. Run XGBoost inference, intervals and feature contributions in the browser. See [parity checks](docs/phase-9.md).
 
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.

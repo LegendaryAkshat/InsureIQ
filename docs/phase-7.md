@@ -1,6 +1,6 @@
 # Deployment and verification
 
-The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) displays four precomputed synthetic examples. No live inference, profile submission or production telemetry is available there. The [Pages repository](https://github.com/LegendaryAkshat/InsureIQ-Demo) contains only compiled output because the private source repository lacks Pages hosting on its current plan.
+The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) runs the [Phase 9 browser model](phase-9.md). The [Pages repository](https://github.com/LegendaryAkshat/InsureIQ-Demo) contains the compiled dashboard. The assistant uses preset questions and monitoring shows a simulation.
 
 ## Verified results
 
@@ -27,7 +27,7 @@ Open http://127.0.0.1:3107 while running. The API binds to loopback port 8107. P
 
 ## Refresh Pages
 
-Run `uv run --locked python -m deployment.demo` with the reviewed local bundle. Inspect the diff of frontend/lib/examples.json. From frontend run `npm ci`, set NEXT_PUBLIC_DEMO to 1 for this build, then run `npm run build`, `node prepare-pages.mjs` and `node check-demo.mjs`. Publish only the reviewed out directory including .nojekyll to the demo repository root. Remove superseded output there. Keep its main branch configured for Pages. Set DEMO_URL to the full published URL including the trailing slash and rerun the check. Clear both variables before local live development.
+Run `uv run --locked python -m deployment.browser` to verify and export the reviewed trees. Run `uv run --locked python -m deployment.demo` with the reviewed local bundle. Inspect the diff of frontend/lib/examples.json. From frontend run `npm ci`, set NEXT_PUBLIC_DEMO to 1 for this build, then run `npm run build`, `node prepare-pages.mjs` and `node check-demo.mjs`. Publish only the reviewed out directory including .nojekyll to the demo repository root. Remove superseded output there. Keep its main branch configured for Pages. Set DEMO_URL to the full published URL including the trailing slash and rerun the check. Clear both variables before local live development.
 
 ## Zero-cost portfolio release
 

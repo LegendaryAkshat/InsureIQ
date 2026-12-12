@@ -1,6 +1,6 @@
 # InsureIQ dashboard
 
-Overview, Predict, Compare, Analytics, Model Lab and Monitoring run locally. The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) uses fixed examples. See the [six-page walkthrough](screenshots/README.md). See the [desktop overview](screenshots/overview.png) and [mobile prediction](screenshots/prediction-mobile.png).
+Overview, Predict, Compare, Analytics, Model Lab and Monitoring run locally. The [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) supports custom hypothetical profiles. See the [dashboard walkthrough](screenshots/README.md). See the [desktop overview](screenshots/overview.png) and [mobile prediction](screenshots/prediction-mobile.png).
 
 ## Start in PowerShell
 

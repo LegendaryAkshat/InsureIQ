@@ -6,7 +6,7 @@ Explainable Health Insurance Cost Prediction
 
 **[Explore InsureIQ](https://legendaryakshat.github.io/InsureIQ-Demo/)** · [Release results](docs/results.md) · [Dashboard walkthrough](docs/screenshots/README.md)
 
-Choose **Predict** and show example 1. Then open **Compare** to see how the estimate changes when only age changes. The demo uses four precomputed synthetic profiles and runs without an inference server.
+Choose **Predict**, enter a hypothetical profile and select **Calculate estimate**. Open **Compare** to see how changing an input affects the estimate. XGBoost runs in the browser, keeping profile values on your device. [Browser verification](docs/phase-9.md)
 
 ## Project Overview
 
@@ -29,7 +29,9 @@ flowchart LR
   F[Next.js dashboard] --> E
   E --> G[(Aggregate statistics)]
   C --> H[Reports and synthetic examples]
-  H --> I[Static GitHub Pages demo]
+  D --> J[Browser tree export]
+  J --> I[GitHub Pages dashboard]
+  H --> I
 ```
 
 The API loads a trusted bundle at startup. Training runs separately. [Architecture and contracts](ARCHITECTURE.md) · [Model lifecycle and drift](docs/phase-6.md)
@@ -128,7 +130,7 @@ Run `npm test --prefix frontend` with Chrome installed and the local model pin s
 
 ## Deployment
 
-GitHub Pages hosts the public portfolio demo at no hosting cost. The demo runs in the browser using synthetic examples with precomputed estimates. Run the containerized FastAPI and PostgreSQL stack locally for live predictions. See the [deployment guide](docs/phase-7.md).
+GitHub Pages hosts the public portfolio demo at no hosting cost. The demo computes estimates, prediction intervals and feature contributions in your browser. Run the containerized FastAPI and PostgreSQL stack locally for API access. See the [deployment guide](docs/phase-7.md).
 
 ## Security and Privacy
 

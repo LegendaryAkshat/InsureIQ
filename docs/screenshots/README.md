@@ -1,6 +1,6 @@
 # InsureIQ walkthrough
 
-These Chrome captures show the [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) using precomputed synthetic examples. To refresh the gallery, follow the [static export steps](../phase-7.md) and run `node check-demo.mjs --screenshots` from frontend. Run without the flag for the 390-pixel mobile checks.
+These Chrome captures show the [public demo](https://legendaryakshat.github.io/InsureIQ-Demo/) using hypothetical profiles evaluated in the browser. To refresh the gallery, follow the [static export steps](../phase-7.md) and run `node check-demo.mjs --screenshots` from frontend. Run without the flag for the 390-pixel mobile checks.
 
 ## Overview
 
@@ -10,15 +10,15 @@ Read the held-out metrics alongside the training data and model contributions.
 
 ## Predict
 
-Example 1 returns $6,094.46. The nominal 90% interval extends from $1,985.52 to $10,203.39. The bars show signed contributions relative to the model baseline.
+The default profile returns $6,094.46. The nominal 90% interval extends from $1,985.52 to $10,203.39. The bars show signed contributions relative to the model baseline.
 
 ![Synthetic example with uncertainty and signed contributions](demo-predict.png)
 
 ## Compare
 
-Examples 1 and 2 differ only in age. The $3,748.73 difference describes the fitted model's response to those inputs. It cannot predict an individual's spending trajectory.
+The default scenarios differ only in age. The $3,748.73 difference describes the fitted model's response to those inputs. It cannot predict an individual's spending trajectory.
 
-![Two fixed scenarios with ages 35 and 45](demo-compare.png)
+![Two hypothetical scenarios with ages 35 and 45](demo-compare.png)
 
 ## Analytics
 
@@ -37,6 +37,12 @@ Switch between original and expanded inputs to examine cross-validation scores s
 The static dashboard shows a simulated distribution shift. Live operational statistics require the local API.
 
 ![Synthetic distribution comparison](demo-monitoring.png)
+
+## Assistant
+
+Explore evidence from preset synthetic examples and the model evaluation.
+
+![Assistant showing benchmark evidence](demo-assistant.png)
 
 ## Local dashboard
 
