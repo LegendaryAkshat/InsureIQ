@@ -12,9 +12,17 @@ Select a metric to read its definition and evaluation context. Use the sidebar t
 
 ## Predict
 
-The default profile returns $6,094.46. The nominal 90% interval extends from $1,985.52 to $10,203.39. The bars show signed contributions relative to the model baseline.
+The default profile returns $6,094.46. The nominal 90% interval extends from $1,985.52 to $10,203.39. Open a waterfall row to see the running total before and after that contribution. **Show all contributions** expands the nine grouped terms. **Download PDF** saves the result locally without the raw profile.
 
 ![Synthetic example with uncertainty and signed contributions](demo-predict.png)
+
+## What-if simulator
+
+[Open Simulator](https://legendaryakshat.github.io/InsureIQ-Demo/simulator/) and adjust any of the six inputs. The bundled model runs in the browser even when the local API is available. **Set reference** stores the current scenario until you leave the page. **Restore reference** returns to that profile and **Reset both** restores the defaults.
+
+The change shown here compares two scenarios. The SHAP waterfall starts from the model baseline instead. Neither comparison establishes cause or guarantees savings. The PDF includes the scenario difference and the five largest contributions by magnitude, with the remaining terms grouped.
+
+![Age 45 compared with the default reference and its SHAP waterfall](demo-simulator.png)
 
 ## Compare
 

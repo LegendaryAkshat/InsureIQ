@@ -6,11 +6,13 @@ Explainable Health Insurance Cost Prediction
 
 **[Explore InsureIQ](https://legendaryakshat.github.io/InsureIQ-Demo/)** · [Release results](docs/results.md) · [Dashboard walkthrough](docs/screenshots/README.md)
 
+[Try the what-if simulator](https://legendaryakshat.github.io/InsureIQ-Demo/simulator/). Move age from 35 to 45 with the default profile and watch the annual estimate rise from $6,094.46 to $9,843.19. Pin a new reference with **Set reference**, inspect each step in the SHAP waterfall or choose **Download PDF** for a one-page report.
+
 Choose **Predict**, enter a hypothetical profile and select **Calculate estimate**. Open **Compare** to see how changing an input affects the estimate. XGBoost runs in the browser, keeping profile values on your device. [Browser verification](docs/phase-9.md)
 
 ## Project Overview
 
-InsureIQ estimates annual US medical charges in dollars. It shows how uncertain each estimate is, which inputs influenced it and how model errors vary across groups. Use the local dashboard for custom hypothetical profiles.
+InsureIQ estimates annual US medical charges in dollars. It shows how uncertain each estimate is, which inputs influenced it and how model errors vary across groups. Use hypothetical profiles in the browser or the local dashboard.
 
 ## Key Engineering Achievements
 

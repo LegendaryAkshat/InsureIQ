@@ -20,5 +20,7 @@
 
 - [x] 10. Refresh the [seven-page dashboard](docs/screenshots/README.md) with compact navigation, responsive forms, metric explanations and accessible motion. Verify at 320, 390, 768 and 1440 pixels.
 
+- [x] 11. Add the [what-if simulator](docs/screenshots/README.md#what-if-simulator), expandable SHAP waterfalls and locally generated PDF prediction reports to the free static demo.
+
 ## Dependencies and risks
 Dataset access and redistribution terms constrain fixtures. Keep raw records local. Pin the environment to avoid split changes. Sparse groups limit interpretation. Require a baseline comparison and valid calibration before promotion. Cloud credentials and budget approval precede provisioning. Record measured results and outstanding limitations at each gate.
