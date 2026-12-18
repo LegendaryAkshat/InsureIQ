@@ -45,6 +45,7 @@ try {
     "model-lab/",
     "monitoring/",
     "predict/",
+    "simulator/",
     "compare/",
     "assistant/",
   ]) {
@@ -109,6 +110,23 @@ try {
         await expect(page.getByLabel("Age (years)")).toHaveValue("35");
       }
     }
+    if (name === "simulator/") {
+      const age = page.getByRole("slider", { name: "Age (years)" });
+      await expect(page.locator(".price")).toHaveText("$6,094.46");
+      await age.fill("45");
+      await expect(page.locator(".price")).toHaveText("$9,843.19");
+      await expect(page.getByTestId("change")).toHaveText("+$3,748.73");
+      if (!gallery) {
+        await page.getByText("Set reference").click();
+        await expect(page.getByTestId("change")).toHaveText("$0.00");
+        await age.fill("35");
+        await expect(page.getByTestId("change")).toHaveText("-$3,748.73");
+        await page.getByText("Restore reference").click();
+        await expect(age).toHaveValue("45");
+        await page.getByText("Reset both").click();
+        await expect(age).toHaveValue("35");
+      }
+    }
     if (name === "compare/") {
       if (!gallery) await page.getByLabel("Age (years)").last().fill("35");
       await page.getByRole("button", { name: "Compare scenarios" }).click();
@@ -153,7 +171,7 @@ try {
     }
   }
   expect([...new Set(errors)]).toEqual([]);
-  console.log("Seven demo routes passed with no API requests");
+  console.log("Eight demo routes passed with no API requests");
 } finally {
   await browser.close();
 }

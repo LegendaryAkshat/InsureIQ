@@ -19,19 +19,19 @@ type Estimate = {
   disclaimer: string;
   inference_time_ms?: number;
 };
-type Explanation = {
+export type Explanation = {
   prediction: Estimate;
   baseline: number;
   contributions: Record<string, number>;
   interpretation: string;
 };
 type Comparison = { a: Estimate; b: Estimate; difference_usd: number };
-const numeric = [
+export const numeric = [
   ["age", "Age (years)", 18, 64, 35],
   ["bmi", "BMI", 15.96, 53.13, 27.5],
   ["children", "Dependents", 0, 5, 1],
 ] as const;
-const choices = [
+export const choices = [
   ["sex", "Recorded sex", ["male", "female"]],
   ["smoker", "Smoking status", ["no", "yes"]],
   ["region", "US region", ["southwest", "southeast", "northwest", "northeast"]],
@@ -75,7 +75,7 @@ function Fields({ id, title }: { id: string; title: string }) {
     </fieldset>
   );
 }
-function EstimateCard({ value, label }: { value: Estimate; label: string }) {
+export function EstimateCard({ value, label }: { value: Estimate; label: string }) {
   const { lower, upper, nominal_coverage } = value.prediction_interval;
   return (
     <section className="card estimate">

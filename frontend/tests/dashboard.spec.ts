@@ -47,6 +47,7 @@ for (const width of [1440, 390])
     for (const route of [
       "/",
       "/predict",
+      "/simulator",
       "/compare",
       "/analytics",
       "/model-lab",

@@ -16,6 +16,7 @@ import {
   Moon,
   PanelLeft,
   ShieldPlus,
+  SlidersHorizontal,
   CodeXml,
   ChevronRight,
   Sun,
@@ -25,6 +26,7 @@ import { base, useRead, demo, cardPath } from "@/lib/api";
 const routes = [
   ["/", "Overview", LayoutDashboard],
   ["/predict", "Predict", Calculator],
+  ["/simulator", "Simulator", SlidersHorizontal],
   ["/compare", "Compare", Columns2],
   ["/analytics", "Analytics", ChartNoAxesCombined],
   ["/model-lab", "Model Lab", FlaskConical],
