@@ -66,7 +66,10 @@ for (const width of [1440, 390])
       if (route === "/" || route === "/predict") {
         if (route === "/predict") {
           await page.getByText("Calculate estimate").click();
-          await expect(page.getByText(estimate)).toBeVisible();
+          await expect(page.locator(".price")).toHaveText(estimate);
+          await expect(
+            page.getByText("Final estimate " + estimate, { exact: true }),
+          ).toBeVisible();
         }
         await page.screenshot({
           path:
