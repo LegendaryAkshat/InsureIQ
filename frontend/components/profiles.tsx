@@ -6,6 +6,7 @@ import { explain } from "@/lib/inference.mjs";
 import { demo, api, usd } from "@/lib/api";
 import { Button } from "./ui/button";
 import { Title, Notice, DownloadReport } from "./common";
+import { PdfButton } from "@/components/pdf-button";
 import { Waterfall } from "./waterfall";
 type Estimate = {
   estimated_charges: number;
@@ -181,10 +182,13 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
         }
       >
         {result && (
-          <DownloadReport
-            name={compare ? "comparison" : "prediction"}
-            data={demo ? { inference: "browser", ...result } : result}
-          />
+          <div className="flex flex-wrap gap-2">
+            {single && <PdfButton result={single} />}
+            <DownloadReport
+              name={compare ? "comparison" : "prediction"}
+              data={demo ? { inference: "browser", ...result } : result}
+            />
+          </div>
         )}
       </Title>
       <form

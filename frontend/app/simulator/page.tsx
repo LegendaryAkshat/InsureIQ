@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { PdfButton } from "@/components/pdf-button";
 import { Waterfall } from "@/components/waterfall";
 import { Title } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -36,7 +37,9 @@ export default function Simulator() {
       <Title
         title="What-if simulator"
         description="Explore hypothetical changes in annual medical charges. The browser runs the bundled model on your device."
-      />
+      >
+        <PdfButton result={result} reference={original} />
+      </Title>
       <div className="pair">
         <section className="card">
           <h2>Adjust a scenario</h2>

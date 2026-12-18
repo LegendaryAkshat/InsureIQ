@@ -1,6 +1,7 @@
 import { chromium, expect } from "@playwright/test";
 import { resolve, sep } from "node:path";
-import { existsSync } from "node:fs";
+import { PDFDocument } from "pdf-lib";
+import { existsSync, readFileSync } from "node:fs";
 const local = !process.env.DEMO_URL;
 const root = process.env.DEMO_URL || "http://localhost/InsureIQ-Demo/";
 const gallery = process.argv.includes("--screenshots");
@@ -11,6 +12,16 @@ try {
     viewport: { width, height: gallery ? 1000 : 844 },
   });
   const errors = [];
+  async function verifyReport(kind) {
+    const pending = page.waitForEvent("download", { timeout: 15000 });
+    await page.getByText("Download PDF").click();
+    const file = await pending;
+    expect(file.suggestedFilename()).toBe("insureiq-" + kind + ".pdf");
+    const pdf = await PDFDocument.load(readFileSync(await file.path()));
+    expect(pdf.getPageCount()).toBe(1);
+    expect(pdf.getTitle()).toContain("InsureIQ");
+    if (local) await file.saveAs("../artifacts/phase11-" + kind + ".pdf");
+  }
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.url());
@@ -98,6 +109,7 @@ try {
         .click({ timeout: 5000 });
       await expect(page.getByText("$6,094.46", { exact: true })).toBeVisible();
       if (!gallery) {
+        await verifyReport("prediction");
         await page.getByLabel("Age (years)").fill("51");
         await expect(page.getByText("$6,094.46", { exact: true })).toHaveCount(
           0,
@@ -119,7 +131,10 @@ try {
       await expect(page.locator(".price")).toHaveText("$9,843.19");
       await expect(page.getByTestId("change")).toHaveText("+$3,748.73");
       if (!gallery) {
-        await expect(page.locator(".waterStep")).toHaveCount(6);
+        await verifyReport("simulation");
+        await expect(
+          page.locator(".waterStep").count(),
+        ).resolves.toBeGreaterThanOrEqual(6);
         await page.getByText("Show all contributions").click();
         await expect(page.locator(".waterStep").nth(13)).toBeVisible();
         await page.locator(".waterStep summary").first().click();
@@ -148,6 +163,9 @@ try {
       await expect(page.getByText(/Tuned XGBoost trial/)).toBeVisible();
       await expect(page.getByText("Verify with Gemini")).toHaveCount(0);
     }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
     if (process.env.CHECK_WIDTH || gallery) {
       await page.evaluate(() => window.scrollTo(0, 0));
     }

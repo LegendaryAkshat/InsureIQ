@@ -32,7 +32,12 @@ export function waterfall(result: Explanation, all = false) {
   const rows = terms.map(step);
   const target = result.prediction.estimated_charges;
   if (Math.round(total * 100) !== Math.round(target * 100))
-    rows.push(step(["Model rounding", target - total]));
+    rows.push(
+      step([
+        target === 0 && total < 0 ? "Zero floor" : "Model rounding",
+        target - total,
+      ]),
+    );
   const points = [result.baseline, ...rows.map((r) => r.to)];
   const low = Math.min(...points),
     span = Math.max(...points) - low || 1;
