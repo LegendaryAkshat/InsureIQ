@@ -6,7 +6,7 @@ import { explain } from "@/lib/inference.mjs";
 import { demo, api, usd } from "@/lib/api";
 import { Button } from "./ui/button";
 import { Title, Notice, DownloadReport } from "./common";
-import { Bars } from "./chart";
+import { Waterfall } from "./waterfall";
 type Estimate = {
   estimated_charges: number;
   model: { name: string; version: string };
@@ -75,7 +75,13 @@ function Fields({ id, title }: { id: string; title: string }) {
     </fieldset>
   );
 }
-export function EstimateCard({ value, label }: { value: Estimate; label: string }) {
+export function EstimateCard({
+  value,
+  label,
+}: {
+  value: Estimate;
+  label: string;
+}) {
   const { lower, upper, nominal_coverage } = value.prediction_interval;
   return (
     <section className="card estimate">
@@ -103,7 +109,7 @@ export function EstimateCard({ value, label }: { value: Estimate; label: string 
       </div>
       <p className="sub">
         {value.model.name} · {value.model.version} ·{" "}
-        {demo
+        {demo || value.inference_time_ms == null
           ? "Calculated in your browser"
           : value.inference_time_ms?.toFixed(1) + " ms"}
       </p>
@@ -117,11 +123,10 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
   const [result, set] = useState<Explanation | Comparison>();
   const [pending, busy] = useState(false);
   const [error, fail] = useState("");
-  const [all, expand] = useState(false);
+
   function reset() {
     set(undefined);
     fail("");
-    expand(false);
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -247,29 +252,7 @@ export default function Profiles({ compare = false }: { compare?: boolean }) {
             </div>
           </>
         )}
-        {single && (
-          <section className="card mt-6">
-            <div className="row">
-              <h2>What shaped this estimate?</h2>
-              <strong>Baseline {usd(single.baseline, 2)}</strong>
-            </div>
-            <p className="sub">
-              {single.interpretation} Teal increases the estimate and purple
-              decreases it.
-            </p>
-            <Bars
-              signed
-              values={Object.fromEntries(
-                Object.entries(single.contributions)
-                  .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
-                  .slice(0, all ? undefined : 5),
-              )}
-            />
-            <button className="textLink" onClick={() => expand(!all)}>
-              {all ? "Show top five" : "Show all contributions"}
-            </button>
-          </section>
-        )}
+        {single && <Waterfall result={single} />}
         {result && (
           <p className="mt-5">
             Intervals describe expected coverage across similar cases.

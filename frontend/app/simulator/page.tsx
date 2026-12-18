@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { Waterfall } from "@/components/waterfall";
 import { Title } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import {
@@ -114,6 +115,7 @@ export default function Simulator() {
           </section>
         </div>
       </div>
+      <Waterfall result={result} />
       <p className="mt-5">
         Differences reflect model associations. They cannot establish cause or
         predict savings.

@@ -96,10 +96,12 @@ try {
       await page
         .getByText("Calculate estimate", { exact: true })
         .click({ timeout: 5000 });
-      await expect(page.getByText("$6,094.46")).toBeVisible();
+      await expect(page.getByText("$6,094.46", { exact: true })).toBeVisible();
       if (!gallery) {
         await page.getByLabel("Age (years)").fill("51");
-        await expect(page.getByText("$6,094.46")).toHaveCount(0);
+        await expect(page.getByText("$6,094.46", { exact: true })).toHaveCount(
+          0,
+        );
         await page.getByLabel("BMI").fill("29.85");
         await page.getByLabel("Smoking status").selectOption("yes");
         await page.getByText("Calculate estimate").click();
@@ -117,6 +119,11 @@ try {
       await expect(page.locator(".price")).toHaveText("$9,843.19");
       await expect(page.getByTestId("change")).toHaveText("+$3,748.73");
       if (!gallery) {
+        await expect(page.locator(".waterStep")).toHaveCount(6);
+        await page.getByText("Show all contributions").click();
+        await expect(page.locator(".waterStep").nth(13)).toBeVisible();
+        await page.locator(".waterStep summary").first().click();
+        await expect(page.locator(".waterStep p").first()).toBeVisible();
         await page.getByText("Set reference").click();
         await expect(page.getByTestId("change")).toHaveText("$0.00");
         await age.fill("35");
